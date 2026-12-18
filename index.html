@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Jewel Mosaic Studio — Luxury Diamond Art</title>
+  <title>Jewel Mosaic Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,15 +11,11 @@
   <style>
     :root {
       --ivory: #fdf9f3;
-      --champagne: #f5ecdd;
-      --sand: #e8dac5;
+      --champagne: #f4ead9;
       --gold: #c9a25e;
-      --gold-light: #e5cb94;
-      --gold-dark: #947133;
-      --espresso: #3d2c1e;
-      --muted: #826a52;
+      --gold-dark: #8e692c;
+      --espresso: #3b2a1c;
     }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -27,317 +23,120 @@
       -webkit-user-select: none;
       touch-action: manipulation;
     }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at top, #2a211a 0%, #16110d 100%);
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at top, #2a2018 0%, #140f0b 100%);
       color: var(--espresso);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      display: flex; justify-content: center; align-items: center;
     }
-
-    .font-serif-lux {
-      font-family: 'Cormorant Garamond', serif;
-    }
+    .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
 
     #app-shell {
-      width: 100%;
-      max-width: 470px;
-      height: 100dvh;
-      max-height: 940px;
-      background: linear-gradient(180deg, var(--ivory) 0%, #f4ead9 60%, #ecdfcb 100%);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(201, 162, 94, 0.35);
+      width: 100%; max-width: 470px; height: 100dvh; max-height: 940px;
+      background: linear-gradient(180deg, var(--ivory) 0%, #f3e8d6 60%, #e9dac3 100%);
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.75), inset 0 0 0 1px rgba(201,162,94,0.35);
     }
 
-    /* Tactile luxury buttons */
     .btn-lux {
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease;
-      border: 1px solid rgba(201, 162, 94, 0.45);
-      background: linear-gradient(180deg, #fffdf9 0%, #efe3cf 100%);
-      box-shadow: 0 2px 6px rgba(61, 44, 30, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1), filter 0.12s ease;
+      border: 1px solid rgba(201,162,94,0.48);
+      background: linear-gradient(180deg, #fffdf9 0%, #ede0cb 100%);
+      box-shadow: 0 2px 5px rgba(59,42,28,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
     }
-    .btn-lux:hover:not(:disabled) {
-      filter: brightness(1.03);
-      border-color: var(--gold);
-    }
-    .btn-lux:active:not(:disabled) {
-      transform: scale(0.93);
-      box-shadow: 0 1px 2px rgba(61, 44, 30, 0.14);
-    }
-    .btn-lux:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
+    .btn-lux:active:not(:disabled) { transform: scale(0.92); }
+    .btn-lux:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    /* Jewelry Tray framing the mosaic */
     .jewelry-tray {
-      background: linear-gradient(145deg, #4b3828 0%, #2c1f16 55%, #3d2b1d 100%);
+      background: linear-gradient(145deg, #4b3726 0%, #261a12 55%, #3d2b1c 100%);
       border: 2px solid var(--gold);
       border-radius: 18px;
       padding: 6px;
       box-shadow:
-        0 14px 28px rgba(40, 26, 15, 0.32),
-        0 4px 10px rgba(40, 26, 15, 0.2),
-        inset 0 1px 1px rgba(255, 232, 185, 0.45),
-        inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+        0 14px 28px rgba(32,20,10,0.36),
+        inset 0 1px 1px rgba(255,232,185,0.45),
+        inset 0 -2px 6px rgba(0,0,0,0.6);
       position: relative;
     }
 
     .tray-velvet {
-      background: radial-gradient(circle at center, #261b13 0%, #17100b 100%);
+      background: radial-gradient(circle at center, #251a12 0%, #140e09 100%);
       border-radius: 12px;
-      border: 1px solid rgba(201, 162, 94, 0.32);
-      box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.65);
-      padding: 3px;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Recessed setting base for empty matching targets */
-    .cell-base {
-      border-radius: 50%;
+      border: 1px solid rgba(201,162,94,0.32);
+      box-shadow: inset 0 3px 12px rgba(0,0,0,0.7);
+      width: 100%; height: 100%;
+      overflow: hidden;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        inset 0 1px 2px rgba(0, 0, 0, 0.55),
-        inset 0 -0.5px 1px rgba(255, 255, 255, 0.35);
-      border: 0.5px solid rgba(255, 255, 255, 0.22);
-      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .cell-base.valid-target {
-      box-shadow:
-        0 0 0 1.5px rgba(255, 244, 214, 0.95),
-        0 0 8px rgba(255, 224, 150, 0.85),
-        inset 0 0 3px rgba(255, 255, 255, 0.8);
-      z-index: 10;
-      animation: targetPulse 1.3s ease-in-out infinite;
+    #board-canvas {
+      width: 100%; height: 100%; display: block;
+      cursor: pointer;
     }
 
-    @keyframes targetPulse {
-      0%, 100% { transform: scale(0.98); filter: brightness(1.08); }
-      50% { transform: scale(1.12); filter: brightness(1.3); }
-    }
-
-    /* Brilliant-cut SVG Gemstone wrapper */
-    .gem-wrap {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
-    }
-    .gem-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      filter: drop-shadow(0 0.8px 0.8px rgba(0, 0, 0, 0.45));
-    }
-
-    .gem-wrap.selected-lift {
-      transform: translateY(-2.5px) scale(1.22);
-      z-index: 25;
-      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55)) brightness(1.18);
-    }
-
-    /* Locked faceted diamond */
-    @keyframes gemLockBounce {
-      0% { transform: scale(0.4); filter: brightness(2.2); }
-      55% { transform: scale(1.22); filter: brightness(1.45); }
-      100% { transform: scale(1); filter: brightness(1.08); }
-    }
-    .gem-wrap.locked-gem {
-      animation: gemLockBounce 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes colorWave {
-      0% { filter: brightness(1); transform: scale(1); }
-      45% { filter: brightness(2.35) drop-shadow(0 0 8px #ffe9a8); transform: scale(1.2); }
-      100% { filter: brightness(1.08); transform: scale(1); }
-    }
-    .gem-wrap.wave-flash {
-      animation: colorWave 0.65s ease-out forwards;
-    }
-
-    /* Luxury Organizer Shelf */
     .organizer-shelf {
-      background: linear-gradient(180deg, #efe3d0 0%, #e4d3b9 100%);
-      border: 1.5px solid rgba(201, 162, 94, 0.6);
+      background: linear-gradient(180deg, #efe2cd 0%, #e2d0b4 100%);
+      border: 1.5px solid rgba(201,162,94,0.62);
       border-radius: 14px;
-      box-shadow:
-        inset 0 2px 5px rgba(80, 56, 30, 0.14),
-        0 4px 12px rgba(61, 44, 30, 0.14);
+      box-shadow: inset 0 2px 5px rgba(74,52,28,0.14), 0 4px 12px rgba(59,42,28,0.14);
     }
 
     .shelf-pocket {
-      background: radial-gradient(circle at 40% 35%, #d6c3a8 0%, #bfa686 100%);
+      background: radial-gradient(circle at 38% 34%, #d7c3a6 0%, #bda483 100%);
       border-radius: 50%;
-      box-shadow: inset 0 1px 2px rgba(55, 38, 22, 0.42);
-      border: 0.5px solid rgba(255, 255, 255, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: inset 0 1px 2px rgba(50,34,18,0.45);
+      border: 0.5px solid rgba(255,255,255,0.4);
+      display: flex; align-items: center; justify-content: center;
       position: relative;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-
     .shelf-pocket.park-ready {
-      box-shadow: 0 0 0 1px var(--gold-dark), inset 0 1px 2px rgba(55, 38, 22, 0.35);
+      box-shadow: 0 0 0 1px var(--gold-dark), inset 0 1px 2px rgba(50,34,18,0.35);
     }
-
     .shelf-pocket-locked {
-      background: rgba(168, 146, 118, 0.22);
+      background: rgba(164,142,114,0.22);
       border-radius: 50%;
-      border: 0.5px dashed rgba(130, 106, 82, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 0.5px dashed rgba(124,98,72,0.42);
+    }
+    .shelf-gem {
+      width: 88%; height: 88%; border-radius: 50%;
+      background-image: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.22) 34%, rgba(0,0,0,0.06) 66%, rgba(0,0,0,0.42) 100%);
+      border: 0.5px solid rgba(0,0,0,0.35);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      transition: transform 0.14s ease;
+    }
+    .shelf-gem.selected {
+      transform: scale(1.26) translateY(-1px);
+      box-shadow: 0 0 0 1.5px #fff5d6, 0 3px 6px rgba(0,0,0,0.45);
+      z-index: 10;
     }
 
     @keyframes slotUnlock {
-      0% { transform: scale(0.5); filter: brightness(2.2); box-shadow: 0 0 12px var(--gold); }
-      60% { transform: scale(1.25); filter: brightness(1.5); }
+      0% { transform: scale(0.5); filter: brightness(2.2); }
+      60% { transform: scale(1.25); filter: brightness(1.4); }
       100% { transform: scale(1); filter: brightness(1); }
     }
-    .shelf-pocket.just-unlocked {
-      animation: slotUnlock 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .just-unlocked { animation: slotUnlock 0.55s cubic-bezier(0.22,1,0.36,1); }
 
-    /* Sparkles & Flying Gems */
-    @keyframes sparkleBurst {
-      0% { transform: translate(0, 0) scale(1); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
-    }
-    .sparkle-particle {
-      position: fixed;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 90;
-      animation: sparkleBurst 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .flying-gem {
-      position: fixed;
-      pointer-events: none;
-      z-index: 95;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
-    }
-
-    /* Light shimmer sweep across completed board */
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-      20% { opacity: 0.55; }
-      80% { opacity: 0.55; }
-      100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
-    }
-    .shimmer-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      border-radius: 12px;
-      z-index: 30;
-    }
-    .shimmer-overlay.active::after {
-      content: '';
-      position: absolute;
-      top: -10%;
-      bottom: -10%;
-      width: 45%;
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,244,205,0.65) 50%, rgba(255,255,255,0) 100%);
-      animation: shimmerSweep 1.3s ease-in-out forwards;
-    }
-
-    /* Micro shake for juicy milestones */
-    @keyframes microShake {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-2px, 1px); }
-      50% { transform: translate(2px, -1px); }
-      75% { transform: translate(-1px, 0); }
-    }
-    .board-shake {
-      animation: microShake 0.25s ease-in-out;
-    }
-
-    /* Floating combo text */
-    @keyframes floatUpFade {
-      0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
-      20% { transform: translate(-50%, -14px) scale(1.1); opacity: 1; }
-      100% { transform: translate(-50%, -44px) scale(0.95); opacity: 0; }
-    }
-    .floating-label {
-      position: fixed;
-      pointer-events: none;
-      z-index: 100;
-      font-weight: 800;
-      color: #fffaf0;
-      text-shadow: 0 2px 8px rgba(45, 28, 12, 0.85), 0 0 12px rgba(201, 162, 94, 0.9);
-      animation: floatUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Confetti */
     @keyframes confettiFall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
       100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
     .confetti-piece {
-      position: fixed;
-      top: 0;
-      width: 7px;
-      height: 11px;
-      z-index: 110;
-      pointer-events: none;
+      position: fixed; top: 0; width: 7px; height: 11px;
+      z-index: 110; pointer-events: none;
       animation: confettiFall 2.4s ease-in forwards;
-    }
-
-    /* Selection badge */
-    #selection-pill {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
-    }
-
-    /* Accessibility symbol inside empty bases */
-    .a11y-sym {
-      font-size: clamp(4px, 1.4vw, 7px);
-      line-height: 1;
-      color: rgba(255, 255, 255, 0.72);
-      pointer-events: none;
-      font-weight: 800;
-      text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Reduced motion support */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
     }
   </style>
 </head>
 <body>
-
   <div id="app-shell">
-    <!-- TOP LUXURY HEADER -->
-    <header class="px-3.5 pt-2.5 pb-2 border-b border-[#d9c7aa]/70 flex items-center justify-between shrink-0 bg-[#fdf9f3]/90 backdrop-blur-sm z-20">
+    <!-- HEADER -->
+    <header class="px-3.5 pt-2.5 pb-2 border-b border-[#d8c5a7]/70 flex items-center justify-between shrink-0 bg-[#fdf9f3]/90 backdrop-blur-sm z-20">
       <button id="levels-btn" class="btn-lux px-2.5 py-1.5 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-[#947133]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-4 h-4 text-[#8e692c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
           <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
         </svg>
@@ -345,331 +144,203 @@
       </button>
 
       <div class="text-center px-1 min-w-0">
-        <div class="flex items-center justify-center gap-1.5">
-          <span id="level-title" class="font-serif-lux text-xl font-bold text-[#3d2c1e] leading-none tracking-wide">Nivå 1</span>
-        </div>
-        <div id="artwork-name" class="text-[11px] font-bold text-[#8c6b4d] truncate mt-0.5">
-          Grand Pinwheel
-        </div>
+        <div id="level-title" class="font-serif-lux text-xl font-bold text-[#3b2a1c] leading-none tracking-wide">Nivå 1</div>
+        <div id="artwork-name" class="text-[11px] font-bold text-[#8c6b4d] truncate mt-0.5">Grand Pinwheel</div>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <button id="settings-btn" class="btn-lux w-8 h-8 rounded-xl text-[#4a3525] flex items-center justify-center" aria-label="Inställningar">
-          <svg class="w-4 h-4 text-[#7c5d3a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="zoom-btn" class="btn-lux px-2 h-8 rounded-xl text-[#6e4f2d] text-[11px] font-extrabold tabular-nums" title="Zooma">
+          1×
+        </button>
+        <button id="settings-btn" class="btn-lux w-8 h-8 rounded-xl text-[#6e4f2d] flex items-center justify-center" aria-label="Inställningar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
-        </button>
-        <button id="help-btn" class="btn-lux w-8 h-8 rounded-xl text-[#7c5d3a] flex items-center justify-center text-xs font-extrabold" aria-label="Hjälp">
-          ?
         </button>
       </div>
     </header>
 
-    <!-- PROGRESS BAR -->
+    <!-- PROGRESS -->
     <div class="px-3.5 pt-2 pb-1 shrink-0">
-      <div class="max-w-[420px] mx-auto flex items-center gap-2.5">
+      <div class="max-w-[426px] mx-auto flex items-center gap-2.5">
         <span class="text-[10px] font-extrabold text-[#826a52] uppercase tracking-widest shrink-0">Skapelse</span>
-        <div class="flex-1 h-2 rounded-full bg-[#dfd0b8] overflow-hidden p-[1px] shadow-inner border border-[#c9a25e]/30">
-          <div id="reveal-bar" class="h-full rounded-full bg-gradient-to-r from-[#c9a25e] via-[#e28da8] to-[#5ec2d4] transition-all duration-500 ease-out" style="width: 0%"></div>
+        <div class="flex-1 h-2 rounded-full bg-[#dfd0b8] overflow-hidden p-[1px] border border-[#c9a25e]/35">
+          <div id="reveal-bar" class="h-full rounded-full bg-gradient-to-r from-[#c9a25e] via-[#e28da8] to-[#0fb2cf] transition-all duration-300" style="width:0%"></div>
         </div>
-        <span id="reveal-pct" class="text-[11px] font-extrabold text-[#4a3525] w-8 text-right tabular-nums">0%</span>
+        <span id="reveal-pct" class="text-[11px] font-extrabold text-[#3b2a1c] w-8 text-right tabular-nums">0%</span>
       </div>
     </div>
 
-    <!-- MAIN MOSAIC BOARD -->
+    <!-- CANVAS BOARD -->
     <main class="flex-1 flex flex-col items-center justify-center px-2 py-1 min-h-0 relative">
-      <div id="board-tray" class="jewelry-tray w-full max-w-[426px] aspect-square flex items-center justify-center">
-        <div class="tray-velvet relative flex items-center justify-center">
-          <div id="puzzle-grid" class="grid gap-[0.5px] w-full h-full"></div>
-          <div id="shimmer-layer" class="shimmer-overlay"></div>
+      <div id="board-tray" class="jewelry-tray w-full max-w-[432px] aspect-square">
+        <div class="tray-velvet">
+          <canvas id="board-canvas"></canvas>
         </div>
       </div>
 
-      <!-- Selection & Status Pill -->
       <div class="h-6 mt-1.5 flex items-center justify-center">
-        <div id="selection-pill" class="px-3 py-0.5 rounded-full bg-[#4a3525]/8 text-[#634832] text-[11px] font-bold flex items-center gap-1.5 border border-[#c9a25e]/30">
+        <div class="px-3 py-0.5 rounded-full bg-[#3b2a1c]/8 text-[#5e442e] text-[11px] font-bold flex items-center gap-1.5 border border-[#c9a25e]/30">
           <span id="status-dot" class="w-2.5 h-2.5 rounded-full hidden border border-white shadow-sm"></span>
           <span id="status-line">Tryck på en ädelstensgrupp för att börja</span>
         </div>
       </div>
     </main>
 
-    <!-- ORGANIZER STORAGE SHELF (4 rows × 16 columns = 64 max, 32 unlocked at start) -->
+    <!-- ORGANIZER SHELF (4×16 = 64 max, 32 open) -->
     <section class="px-2.5 pt-0.5 pb-2 shrink-0 flex flex-col gap-1.5">
-      <div class="organizer-shelf max-w-[426px] w-full mx-auto px-2 py-1.5">
+      <div class="organizer-shelf max-w-[432px] w-full mx-auto px-2 py-1.5">
         <div class="flex items-center justify-between mb-1 px-0.5">
           <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#725537]">Förvaringsask</span>
           <div class="flex items-center gap-2">
-            <button id="sort-shelf-btn" class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#fdf9f3]/80 border border-[#c9a25e]/50 text-[#6e4f2d] hover:bg-white active:scale-95 transition">
-              Sortera
-            </button>
+            <button id="sort-shelf-btn" class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#fdf9f3]/85 border border-[#c9a25e]/50 text-[#6e4f2d] active:scale-95 transition">Sortera</button>
             <span id="shelf-counter" class="text-[9px] font-bold text-[#7c5f40] tabular-nums">0 / 32 (max 64)</span>
           </div>
         </div>
         <div id="shelf-slots" class="grid gap-[2px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));"></div>
       </div>
 
-      <!-- ACTION CONTROLS -->
-      <div class="grid grid-cols-4 gap-2 max-w-[410px] w-full mx-auto">
-        <button id="undo-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">
-          <svg class="w-3.5 h-3.5 text-[#8c6838]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
-          </svg>
-          Ångra
-        </button>
-        <button id="hint-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">
-          <svg class="w-3.5 h-3.5 text-[#c9952a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
-          </svg>
-          Tips
-        </button>
-        <button id="shuffle-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">
-          <svg class="w-3.5 h-3.5 text-[#8c6838]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
-            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>
-          </svg>
-          Blanda
-        </button>
-        <button id="restart-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">
-          <svg class="w-3.5 h-3.5 text-[#8c6838]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-          </svg>
-          Börja om
-        </button>
+      <!-- CONTROLS -->
+      <div class="grid grid-cols-4 gap-2 max-w-[416px] w-full mx-auto">
+        <button id="undo-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">↩️ Ångra</button>
+        <button id="hint-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">💡 Tips</button>
+        <button id="shuffle-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">🔀 Blanda</button>
+        <button id="restart-btn" class="btn-lux py-2 px-1 rounded-xl text-[#4a3525] text-[11px] font-extrabold flex items-center justify-center gap-1">🔄 Börja om</button>
       </div>
     </section>
 
-    <!-- LEVEL COMPLETE MODAL -->
-    <div id="win-modal" class="hidden absolute inset-0 z-50 bg-[#1e150e]/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#fdf9f3] to-[#f1e4cf] text-[#3d2c1e] border-2 border-[#c9a25e] p-5 text-center shadow-2xl space-y-3.5">
+    <!-- WIN MODAL -->
+    <div id="win-modal" class="hidden absolute inset-0 z-50 bg-[#1c130c]/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#fdf9f3] to-[#f0e2cc] border-2 border-[#c9a25e] p-5 text-center shadow-2xl space-y-3.5">
         <div>
-          <span class="px-3 py-0.5 rounded-full bg-[#e6d5b8] text-[#785224] text-[10px] font-extrabold uppercase tracking-widest border border-[#c9a25e]/40">
-            Konstverk färdigställt
-          </span>
-          <h2 id="win-artwork-title" class="font-serif-lux text-3xl font-bold text-[#3d2c1e] mt-1">Grand Pinwheel</h2>
-          <div id="win-stars" class="text-xl tracking-widest mt-0.5 text-[#d4a23a]">★★★</div>
+          <span class="px-3 py-0.5 rounded-full bg-[#e6d4b6] text-[#765022] text-[10px] font-extrabold uppercase tracking-widest border border-[#c9a25e]/40">Konstverk klart</span>
+          <h2 id="win-artwork-title" class="font-serif-lux text-3xl font-bold mt-1">Grand Pinwheel</h2>
+          <div class="text-xl tracking-widest mt-0.5 text-[#d4a23a]">★★★</div>
           <p id="win-stats-text" class="text-xs text-[#7c5f40] mt-0.5 font-bold">0 drag • 0:00</p>
         </div>
-
-        <div id="win-artwork-preview" class="w-40 h-40 mx-auto rounded-2xl bg-[#261b13] p-2 border-2 border-[#c9a25e] flex items-center justify-center shadow-inner"></div>
-
+        <div id="win-artwork-preview" class="w-40 h-40 mx-auto rounded-2xl bg-[#241911] p-2 border-2 border-[#c9a25e] flex items-center justify-center shadow-inner"></div>
         <div class="flex flex-col gap-2">
-          <button id="next-level-btn" class="w-full py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#5a3b22] to-[#3f2816] hover:brightness-110 text-[#fdf9f3] shadow-lg border border-[#c9a25e]/60 active:scale-95 transition">
-            Nästa nivå ➜
-          </button>
+          <button id="next-level-btn" class="w-full py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#5a3b22] to-[#3f2816] text-[#fdf9f3] shadow-lg border border-[#c9a25e]/60 active:scale-95 transition">Nästa nivå ➜</button>
           <div class="grid grid-cols-2 gap-2">
-            <button id="save-png-btn" class="btn-lux py-2 rounded-xl text-[11px] font-extrabold text-[#4a3525]">
-              Spara som PNG
-            </button>
-            <button id="view-collection-btn" class="btn-lux py-2 rounded-xl text-[11px] font-extrabold text-[#4a3525]">
-              Visa samling
-            </button>
+            <button id="save-png-btn" class="btn-lux py-2 rounded-xl text-[11px] font-extrabold">Spara PNG</button>
+            <button id="view-collection-btn" class="btn-lux py-2 rounded-xl text-[11px] font-extrabold">Samling</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ARTWORK COLLECTION MODAL -->
-    <div id="gallery-modal" class="hidden absolute inset-0 z-50 bg-[#1e150e]/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-sm rounded-3xl bg-[#fdf9f3] text-[#3d2c1e] border-2 border-[#c9a25e] p-4 shadow-2xl flex flex-col max-h-[84dvh]">
+    <!-- GALLERY MODAL -->
+    <div id="gallery-modal" class="hidden absolute inset-0 z-50 bg-[#1c130c]/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-[#fdf9f3] border-2 border-[#c9a25e] p-4 shadow-2xl flex flex-col max-h-[84dvh]">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-serif-lux text-2xl font-bold text-[#3d2c1e] leading-none">Din samling</h2>
-            <p class="text-[11px] font-bold text-[#826a52] mt-0.5"><span id="gallery-progress-text">0 av 50</span> konstverk klara</p>
+            <h2 class="font-serif-lux text-2xl font-bold leading-none">Din samling</h2>
+            <p class="text-[11px] font-bold text-[#826a52] mt-0.5"><span id="gallery-progress-text">0 av 50</span> klara</p>
           </div>
-          <button id="close-gallery-btn" class="btn-lux w-8 h-8 rounded-xl text-[#4a3525] font-bold">✕</button>
+          <button id="close-gallery-btn" class="btn-lux w-8 h-8 rounded-xl font-bold">✕</button>
         </div>
         <div id="gallery-grid" class="grid grid-cols-3 gap-2 overflow-y-auto pr-1 pb-1"></div>
       </div>
     </div>
 
     <!-- SETTINGS MODAL -->
-    <div id="settings-modal" class="hidden absolute inset-0 z-50 bg-[#1e150e]/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-xs rounded-3xl bg-[#fdf9f3] text-[#3d2c1e] border-2 border-[#c9a25e] p-5 shadow-2xl space-y-4">
+    <div id="settings-modal" class="hidden absolute inset-0 z-50 bg-[#1c130c]/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-xs rounded-3xl bg-[#fdf9f3] border-2 border-[#c9a25e] p-5 shadow-2xl space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="font-serif-lux text-2xl font-bold">Inställningar</h2>
           <button id="close-settings-btn" class="btn-lux w-8 h-8 rounded-xl font-bold">✕</button>
         </div>
-        <div class="space-y-3 text-xs font-bold">
-          <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#f3e9d8] border border-[#c9a25e]/30 cursor-pointer">
-            <span>Ljudeffekter (ASMR)</span>
-            <input id="toggle-sound" type="checkbox" class="accent-[#8c6838] w-4 h-4" checked>
-          </label>
-          <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#f3e9d8] border border-[#c9a25e]/30 cursor-pointer">
-            <span>Vibration (haptik)</span>
-            <input id="toggle-haptics" type="checkbox" class="accent-[#8c6838] w-4 h-4" checked>
-          </label>
-          <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#f3e9d8] border border-[#c9a25e]/30 cursor-pointer">
-            <span>Färgsymboler i facken</span>
-            <input id="toggle-symbols" type="checkbox" class="accent-[#8c6838] w-4 h-4">
-          </label>
-        </div>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#f3e9d8] border border-[#c9a25e]/30 text-xs font-bold cursor-pointer">
+          <span>Ljudeffekter</span>
+          <input id="toggle-sound" type="checkbox" class="accent-[#8c6838] w-4 h-4" checked>
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#f3e9d8] border border-[#c9a25e]/30 text-xs font-bold cursor-pointer">
+          <span>Vibration (haptik)</span>
+          <input id="toggle-haptics" type="checkbox" class="accent-[#8c6838] w-4 h-4" checked>
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#f3e9d8] border border-[#c9a25e]/30 text-xs font-bold cursor-pointer">
+          <span>Färgsymboler</span>
+          <input id="toggle-symbols" type="checkbox" class="accent-[#8c6838] w-4 h-4">
+        </label>
       </div>
     </div>
 
-    <!-- HOW TO PLAY MODAL -->
-    <div id="help-modal" class="hidden absolute inset-0 z-50 bg-[#1e150e]/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-sm rounded-3xl bg-[#fdf9f3] text-[#3d2c1e] border-2 border-[#c9a25e] p-5 shadow-2xl space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif-lux text-2xl font-bold">Så spelar du</h2>
-          <button id="close-help-btn" class="btn-lux w-8 h-8 rounded-xl font-bold">✕</button>
-        </div>
-        <ul class="text-xs text-[#5d442f] space-y-2.5 leading-relaxed">
-          <li><strong>1. Lyft en grupp:</strong> Tryck på en ädelsten på brädet för att lyfta hela dess sammanhängande färggrupp.</li>
-          <li><strong>2. Placera på rätt fattning:</strong> Tryck på ett tomt, matchande fack (som lyser upp) för att låsa in diamanterna i konstverket.</li>
-          <li><strong>3. Använd förvaringsasken:</strong> Parkera stenar som ligger i vägen i asken nedtill för att blotta facken under. Varje helt färdigställd färg låser upp <strong>+4 nya fack</strong> (upp till 64)!</li>
-          <li><strong>4. Sortera & njut:</strong> Ingen tidsgräns, ingen stress. Använd <em>Sortera</em> i asken eller <em>Ångra / Tips / Blanda</em> när du vill.</li>
-        </ul>
-        <button id="got-it-btn" class="w-full py-2.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#5a3b22] to-[#3f2816] text-[#fdf9f3] border border-[#c9a25e]/60">
-          Börja skapa
-        </button>
-      </div>
-    </div>
-
-    <!-- TOAST MESSAGE -->
-    <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute top-14 left-1/2 -translate-x-1/2 z-[120] px-4 py-1.5 rounded-full bg-[#3d2c1e]/95 text-[#fdf9f3] text-[11px] font-bold shadow-xl border border-[#c9a25e]/50 whitespace-nowrap">
-      Meddelande
-    </div>
+    <!-- TOAST -->
+    <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute top-14 left-1/2 -translate-x-1/2 z-[120] px-4 py-1.5 rounded-full bg-[#3b2a1c]/95 text-[#fdf9f3] text-[11px] font-bold shadow-xl border border-[#c9a25e]/50 whitespace-nowrap"></div>
   </div>
 
   <script>
-    /**
-     * JEWEL MOSAIC STUDIO — LUXURY EDITION
-     * Preserves all 50 levels, connected batch selection, two-step tap gameplay,
-     * 32->64 unlocking organizer shelf and existing save compatibility.
-     */
-
     // ==========================================
-    // 1. LUXURY WEB AUDIO & HAPTICS
+    // 1. AUDIO ENGINE
     // ==========================================
     class LuxuryAudio {
-      constructor() {
-        this.ctx = null;
-        this.muted = false;
-        this.haptics = true;
-      }
-
+      constructor() { this.ctx = null; this.muted = false; this.haptics = true; }
       init() {
         if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (A) this.ctx = new A();
         }
         if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
       }
-
-      vibrate(ms = 8) {
-        if (this.haptics && navigator.vibrate) {
-          try { navigator.vibrate(ms); } catch (_) {}
-        }
+      vibrate(ms = 7) {
+        if (this.haptics && navigator.vibrate) try { navigator.vibrate(ms); } catch (_) {}
       }
-
       tone(freq, type, dur, vol = 0.05, slideTo = null) {
         if (this.muted) return;
         this.init();
         if (!this.ctx) return;
-
         const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, now);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(now); o.stop(now + dur + 0.02);
       }
-
-      pick() {
-        this.vibrate(6);
-        this.tone(587.33, 'sine', 0.09, 0.045, 783.99);
+      pick() { this.vibrate(5); this.tone(587.33, 'sine', 0.08, 0.04, 783.99); }
+      park() { this.vibrate(6); this.tone(440, 'triangle', 0.09, 0.04, 523.25); }
+      land(step = 0) {
+        const s = [523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5,1567.98];
+        const f = s[step % s.length];
+        this.tone(f, 'sine', 0.14, 0.05, f * 1.03);
+        this.tone(f * 2, 'triangle', 0.08, 0.018);
       }
-
-      park() {
-        this.vibrate(7);
-        this.tone(440, 'triangle', 0.1, 0.04, 523.25);
-      }
-
-      crystalLand(stepIdx = 0) {
-        const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98];
-        const freq = scale[stepIdx % scale.length];
-        this.tone(freq, 'sine', 0.16, 0.055, freq * 1.03);
-        this.tone(freq * 2, 'triangle', 0.09, 0.02);
-      }
-
-      colorComplete() {
+      colorDone() {
         this.vibrate(18);
-        const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        chord.forEach((n, i) => {
-          setTimeout(() => this.tone(n, 'triangle', 0.36, 0.06, n * 1.01), i * 55);
-        });
+        [523.25,659.25,783.99,1046.5,1318.5].forEach((n,i) =>
+          setTimeout(() => this.tone(n, 'triangle', 0.35, 0.055), i * 50)
+        );
       }
-
-      invalid() {
-        this.vibrate(12);
-        this.tone(210, 'sine', 0.14, 0.045, 150);
-      }
-
+      invalid() { this.vibrate(10); this.tone(210, 'sine', 0.12, 0.04, 150); }
       win() {
-        this.vibrate(30);
-        const arpeggio = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
-        arpeggio.forEach((n, i) => {
-          setTimeout(() => this.tone(n, 'triangle', 0.55, 0.075), i * 90);
-        });
+        this.vibrate(28);
+        [523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((n,i) =>
+          setTimeout(() => this.tone(n, 'triangle', 0.5, 0.07), i * 85)
+        );
       }
     }
-
     const sfx = new LuxuryAudio();
 
     // ==========================================
-    // 2. LUXURY GEM PALETTE & SVG RENDERER
+    // 2. PALETTE & ALL 50 LEVELS
     // ==========================================
     const GEMS = {
-      E: { name: 'Smaragd', hex: '#0fa974', hi: '#8ef5cb', lo: '#06573b', sym: '◆' },
-      G: { name: 'Jade', hex: '#1e9a4c', hi: '#9cf0b3', lo: '#0d4e25', sym: '●' },
-      L: { name: 'Peridot', hex: '#88c91d', hi: '#e3ff9e', lo: '#486e0a', sym: '▲' },
-      C: { name: 'Akvamarin', hex: '#0fb2cf', hi: '#9df3ff', lo: '#065a6e', sym: '◇' },
-      R: { name: 'Rubin', hex: '#dc263d', hi: '#ff9ea8', lo: '#760c1b', sym: '♥' },
-      Y: { name: 'Citrin', hex: '#f4c41c', hi: '#fff3a1', lo: '#8c6903', sym: '★' },
-      P: { name: 'Rosakvarts', hex: '#ea5c9c', hi: '#ffc4df', lo: '#852250', sym: '✿' },
-      A: { name: 'Bärnsten', hex: '#e88b12', hi: '#ffd485', lo: '#7c4302', sym: '■' },
-      O: { name: 'Obsidian', hex: '#38465e', hi: '#99aecb', lo: '#121824', sym: '⬟' },
+      E: { name: 'Smaragd', hex: '#0fa974', hi: '#9cfad3', lo: '#054f36', sym: '◆' },
+      G: { name: 'Jade', hex: '#1e9a4c', hi: '#a6f4bc', lo: '#0b4621', sym: '●' },
+      L: { name: 'Peridot', hex: '#88c91d', hi: '#e6ffaa', lo: '#426608', sym: '▲' },
+      C: { name: 'Akvamarin', hex: '#0fb2cf', hi: '#a8f6ff', lo: '#055163', sym: '◇' },
+      R: { name: 'Rubin', hex: '#dc263d', hi: '#ffa6b0', lo: '#6d0917', sym: '♥' },
+      Y: { name: 'Citrin', hex: '#f4c41c', hi: '#fff4ad', lo: '#806003', sym: '★' },
+      P: { name: 'Rosakvarts', hex: '#ea5c9c', hi: '#ffc9e2', lo: '#7d1e4a', sym: '✿' },
+      A: { name: 'Bärnsten', hex: '#e88b12', hi: '#ffd994', lo: '#733e02', sym: '■' },
+      O: { name: 'Obsidian', hex: '#3e4e68', hi: '#a4b7d4', lo: '#121824', sym: '⬟' },
       W: { name: 'Kristall', hex: '#eef4fa', hi: '#ffffff', lo: '#8da2ba', sym: '○' },
-      M: { name: 'Ametist', hex: '#9b4de0', hi: '#e4beff', lo: '#4f1b7d', sym: '✦' },
-      S: { name: 'Safir', hex: '#2864e6', hi: '#a3c6ff', lo: '#102e78', sym: '▼' }
+      M: { name: 'Ametist', hex: '#9b4de0', hi: '#e7c6ff', lo: '#491874', sym: '✦' },
+      S: { name: 'Safir', hex: '#2864e6', hi: '#a9cbff', lo: '#0e2869', sym: '▼' }
     };
 
-    const gemSvgCache = {};
-    function getGemSVG(code, isLocked = false) {
-      const key = `${code}_${isLocked ? 'L' : 'U'}`;
-      if (gemSvgCache[key]) return gemSvgCache[key];
-      const g = GEMS[code] || GEMS.W;
-      const stroke = isLocked ? 'rgba(255,255,255,0.65)' : 'rgba(20,14,10,0.42)';
-      const svg = `<svg viewBox="0 0 24 24" aria-hidden="true">
-        <polygon points="12,1 21,6.5 21,17.5 12,23 3,17.5 3,6.5" fill="${g.hex}" stroke="${stroke}" stroke-width="0.9"/>
-        <polygon points="12,1 21,6.5 16.2,9.2 12,6.5" fill="${g.hi}" opacity="0.72"/>
-        <polygon points="12,1 12,6.5 7.8,9.2 3,6.5" fill="${g.hi}" opacity="0.92"/>
-        <polygon points="3,6.5 7.8,9.2 7.8,14.8 3,17.5" fill="${g.hex}" opacity="0.88"/>
-        <polygon points="21,6.5 21,17.5 16.2,14.8 16.2,9.2" fill="${g.lo}" opacity="0.75"/>
-        <polygon points="3,17.5 7.8,14.8 12,17.5 12,23" fill="${g.lo}" opacity="0.85"/>
-        <polygon points="21,17.5 12,23 12,17.5 16.2,14.8" fill="${g.lo}" opacity="0.95"/>
-        <polygon points="12,6.5 16.2,9.2 16.2,14.8 12,17.5 7.8,14.8 7.8,9.2" fill="${g.hex}"/>
-        <polygon points="12,6.5 16.2,9.2 12,12 7.8,9.2" fill="${g.hi}" opacity="0.58"/>
-        <polygon points="12,12 7.8,14.8 7.8,9.2" fill="#ffffff" opacity="0.22"/>
-        ${isLocked ? `<circle cx="9.2" cy="8.2" r="1.4" fill="#ffffff" opacity="0.92"/>` : `<circle cx="8.8" cy="8.4" r="1.05" fill="#ffffff" opacity="0.78"/>`}
-      </svg>`;
-      gemSvgCache[key] = svg;
-      return svg;
-    }
-
-    // ==========================================
-    // 3. ALL 50 ORIGINAL LEVELS (PRESERVED)
-    // ==========================================
     const LEVELS = [
       { id: 1, name: 'Grand Pinwheel', size: 16, rows: [
         '......EEEE......','.....EEEEEE.....','....EEEEEEEE....','...CCEEEEEEEE...',
@@ -740,24 +411,20 @@
       ]}
     ];
 
-    (function upscaleHandcraftedLevels() {
+    (function upscale() {
       LEVELS.forEach(lvl => {
-        const expanded = [];
+        const exp = [];
         for (let r = 0; r < lvl.size; r++) {
-          const rowStr = lvl.rows[r] || ''.padEnd(lvl.size, '.');
-          let doubledRow = '';
-          for (let c = 0; c < lvl.size; c++) {
-            const ch = rowStr[c] || '.';
-            doubledRow += ch + ch;
-          }
-          expanded.push(doubledRow, doubledRow);
+          const s = lvl.rows[r] || ''.padEnd(lvl.size, '.');
+          let dr = '';
+          for (let c = 0; c < lvl.size; c++) { const ch = s[c] || '.'; dr += ch + ch; }
+          exp.push(dr, dr);
         }
-        lvl.size = lvl.size * 2;
-        lvl.rows = expanded;
+        lvl.size *= 2; lvl.rows = exp;
       });
     })();
 
-    (function buildExtendedLevels() {
+    (function extendLevels() {
       const TITLES = [
         'Crystal Lotus','Sapphire Compass','Solar Mandala','Emerald Dragon','Astral Owl',
         'Ruby Chalice','Prism Vortex','Clockwork Sun','Ocean Leviathan','Velvet Peacock',
@@ -768,98 +435,62 @@
         'Lotus Sanctuary','Starforge Anvil','Sunken Atlantis','Prism Cathedral','Solaris Titan',
         'Aether Crown','Infinity Knot','Dragons Hoard','Cosmos Tapestry','Grand Masterpiece'
       ];
-      const ALL_CODES = Object.keys(GEMS);
-      function seededRand(seed) {
-        let s = seed % 2147483647;
-        if (s <= 0) s += 2147483646;
+      const ALL = Object.keys(GEMS);
+      function srand(seed) {
+        let s = seed % 2147483647; if (s <= 0) s += 2147483646;
         return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
       }
-      for (let lvlNum = 11; lvlNum <= 50; lvlNum++) {
-        const progressRatio = (lvlNum - 11) / 39;
-        const size = Math.min(42, 32 + Math.floor(progressRatio * 5.5) * 2);
-        const colorCount = Math.min(ALL_CODES.length, 6 + Math.floor(progressRatio * 6));
-        const rand = seededRand(lvlNum * 977 + 13);
-        const shuffledColors = [...ALL_CODES];
-        for (let i = shuffledColors.length - 1; i > 0; i--) {
-          const j = Math.floor(rand() * (i + 1));
-          [shuffledColors[i], shuffledColors[j]] = [shuffledColors[j], shuffledColors[i]];
-        }
-        const palette = shuffledColors.slice(0, colorCount);
-        const patternStyle = lvlNum % 5;
-        const half = Math.ceil(size / 2);
-        const grid = Array.from({ length: size }, () => Array(size).fill('.'));
+      for (let num = 11; num <= 50; num++) {
+        const t = (num - 11) / 39;
+        const size = Math.min(42, 32 + Math.floor(t * 5.5) * 2);
+        const cols = Math.min(ALL.length, 6 + Math.floor(t * 6));
+        const rand = srand(num * 977 + 13);
+        const shuf = [...ALL];
+        for (let i = shuf.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [shuf[i], shuf[j]] = [shuf[j], shuf[i]]; }
+        const pal = shuf.slice(0, cols);
+        const style = num % 5, half = Math.ceil(size / 2);
+        const g = Array.from({ length: size }, () => Array(size).fill('.'));
         const cx = (size - 1) / 2, cy = (size - 1) / 2, maxR = size * 0.48;
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < half; c++) {
             const dx = Math.abs(c - cx), dy = Math.abs(r - cy);
-            const dist = Math.hypot(dx, dy), manhattan = dx + dy;
-            let active = false, colorIdx = 0;
-            if (patternStyle === 0) {
-              const angleWave = Math.cos(Math.atan2(dy, dx) * 4) * (size * 0.08);
-              active = dist <= maxR + angleWave && dist >= (lvlNum % 3 === 0 ? 1.8 : 0);
-              colorIdx = Math.floor(dist * 0.75 + (dx ^ dy) * 0.25) % palette.length;
-            } else if (patternStyle === 1) {
-              active = manhattan <= size * 0.64 && dx <= size * 0.44 && dy <= size * 0.46;
-              colorIdx = Math.floor(Math.max(dx, dy) * 0.85 + (r % 2)) % palette.length;
-            } else if (patternStyle === 2) {
-              const wingCurve = Math.sin((r / size) * Math.PI) * (size * 0.48);
-              active = dx <= wingCurve + 1.5 && dy <= size * 0.45;
-              colorIdx = Math.floor(dx * 0.6 + dy * 0.7) % palette.length;
-            } else if (patternStyle === 3) {
-              const tierWidth = ((r + 2) / size) * (size * 0.48) + (r % 3 === 0 ? 1.5 : 0);
-              active = dx <= tierWidth && r >= 1 && r <= size - 2;
-              colorIdx = Math.floor(r * 0.55 + dx * 0.45) % palette.length;
-            } else {
-              active = dx <= size * 0.46 && dy <= size * 0.46 && ((Math.floor(dx) + Math.floor(dy)) % 5 !== 0 || dist < size * 0.24);
-              colorIdx = Math.floor(Math.floor(dx / 2) + Math.floor(dy / 2) * 2) % palette.length;
-            }
-            if (active) {
-              const ch = palette[Math.abs(colorIdx) % palette.length];
-              grid[r][c] = ch;
-              grid[r][size - 1 - c] = ch;
-            }
+            const dist = Math.hypot(dx, dy), man = dx + dy;
+            let on = false, ci = 0;
+            if (style === 0) { on = dist <= maxR + Math.cos(Math.atan2(dy, dx) * 4) * size * 0.08 && dist >= (num % 3 === 0 ? 1.8 : 0); ci = Math.floor(dist * 0.75 + (dx ^ dy) * 0.25); }
+            else if (style === 1) { on = man <= size * 0.64 && dx <= size * 0.44 && dy <= size * 0.46; ci = Math.floor(Math.max(dx, dy) * 0.85 + (r % 2)); }
+            else if (style === 2) { on = dx <= Math.sin((r / size) * Math.PI) * size * 0.48 + 1.5 && dy <= size * 0.45; ci = Math.floor(dx * 0.6 + dy * 0.7); }
+            else if (style === 3) { on = dx <= ((r + 2) / size) * size * 0.48 + (r % 3 === 0 ? 1.5 : 0) && r >= 1 && r <= size - 2; ci = Math.floor(r * 0.55 + dx * 0.45); }
+            else { on = dx <= size * 0.46 && dy <= size * 0.46 && ((Math.floor(dx) + Math.floor(dy)) % 5 !== 0 || dist < size * 0.24); ci = Math.floor(Math.floor(dx / 2) + Math.floor(dy / 2) * 2); }
+            if (on) { const ch = pal[Math.abs(ci) % pal.length]; g[r][c] = ch; g[r][size - 1 - c] = ch; }
           }
         }
-        LEVELS.push({ id: lvlNum, name: TITLES[lvlNum - 11] || `Mosaic #${lvlNum}`, size, rows: grid.map(row => row.join('')) });
+        LEVELS.push({ id: num, name: TITLES[num - 11] || `Mosaic #${num}`, size, rows: g.map(row => row.join('')) });
       }
     })();
 
-    const INITIAL_SHELF_SLOTS = 32;
-    const MAX_SHELF_SLOTS = 64;
-    const UNLOCK_PER_COLOR = 4;
+    // ==========================================
+    // 3. STATE & SAVE
+    // ==========================================
+    const INITIAL_SLOTS = 32, MAX_SLOTS = 64, UNLOCK_STEP = 4;
     const SAVE_KEY = 'jewel_mosaic_studio_save_v4';
-    const BOARD_SAVE_KEY = 'jewel_mosaic_studio_board_v1';
+    const BOARD_KEY = 'jewel_mosaic_studio_board_v1';
 
-    // ==========================================
-    // 4. GAME STATE & PERSISTENCE
-    // ==========================================
-    let userSave = {
-      currentLevelIdx: 0,
-      completedIds: [],
-      muted: false,
-      haptics: true,
-      symbols: false
-    };
-
+    let userSave = { currentLevelIdx: 0, completedIds: [], muted: false, haptics: true, symbols: false };
     let state = {
-      level: null,
-      targetGrid: [],
-      activeCells: [],
-      boardGems: [],
-      lockedMask: [],
-      unlockedSlots: INITIAL_SHELF_SLOTS,
-      completedColors: [],
-      shelf: [],
-      selected: null,
-      moves: 0,
-      elapsedSec: 0,
-      startTime: 0,
-      history: [],
-      hintTarget: null,
-      justUnlockedSlots: [],
-      won: false,
-      busy: false
+      level: null, targetGrid: [], activeCells: [], boardGems: [], lockedMask: [],
+      unlockedSlots: INITIAL_SLOTS, completedColors: [], shelf: [],
+      selected: null, moves: 0, elapsedSec: 0, startTime: 0,
+      history: [], hintTarget: null, justUnlockedSlots: [], won: false
     };
+
+    // Canvas camera & FX state
+    let zoom = 1, panX = 0, panY = 0;
+    let flyingGems = [], particles = [], floaters = [];
+    let shimmerT = -1; // 0..1 when sweeping across board
+    let waveColors = {}; // colorCode -> timestamp
+    const canvas = document.getElementById('board-canvas');
+    const ctx = canvas.getContext('2d');
+    let canvasSize = 360, dpr = 1;
 
     function loadSave() {
       try {
@@ -872,905 +503,683 @@
         document.getElementById('toggle-sound').checked = !sfx.muted;
         document.getElementById('toggle-haptics').checked = sfx.haptics;
         document.getElementById('toggle-symbols').checked = !!userSave.symbols;
-      } catch (e) { console.warn(e); }
+      } catch (_) {}
     }
-
-    function persistSave() {
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(userSave)); } catch (e) {}
-    }
-
-    function persistBoardState() {
-      if (!state.level || state.won) {
-        try { localStorage.removeItem(BOARD_SAVE_KEY); } catch (_) {}
-        return;
-      }
+    function persistSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(userSave)); } catch (_) {} }
+    function persistBoard() {
+      if (!state.level || state.won) { try { localStorage.removeItem(BOARD_KEY); } catch (_) {} return; }
       try {
-        localStorage.setItem(BOARD_SAVE_KEY, JSON.stringify({
-          levelId: state.level.id,
-          boardGems: state.boardGems,
-          lockedMask: state.lockedMask,
-          unlockedSlots: state.unlockedSlots,
-          completedColors: state.completedColors,
-          shelf: state.shelf,
-          moves: state.moves,
+        localStorage.setItem(BOARD_KEY, JSON.stringify({
+          levelId: state.level.id, boardGems: state.boardGems, lockedMask: state.lockedMask,
+          unlockedSlots: state.unlockedSlots, completedColors: state.completedColors,
+          shelf: state.shelf, moves: state.moves,
           elapsedSec: state.elapsedSec + Math.floor((Date.now() - state.startTime) / 1000)
         }));
       } catch (_) {}
     }
 
-    function generateSolvableBoard(targetGrid, activeCells) {
-      const n = activeCells.length;
-      const colors = activeCells.map(idx => targetGrid[idx]);
-      const pool = [...colors];
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      for (let pass = 0; pass < 4; pass++) {
-        for (let i = 0; i < n; i++) {
+    function generateBoard(targetGrid, activeCells) {
+      const pool = activeCells.map(i => targetGrid[i]);
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 0; i < activeCells.length; i++) {
           const idx = activeCells[i];
           if (pool[i] === targetGrid[idx]) {
-            for (let k = 0; k < n; k++) {
-              const otherIdx = activeCells[k];
-              if (pool[k] !== targetGrid[idx] && pool[i] !== targetGrid[otherIdx]) {
-                [pool[i], pool[k]] = [pool[k], pool[i]];
-                break;
-              }
+            for (let k = 0; k < activeCells.length; k++) {
+              const o = activeCells[k];
+              if (pool[k] !== targetGrid[idx] && pool[i] !== targetGrid[o]) { [pool[i], pool[k]] = [pool[k], pool[i]]; break; }
             }
           }
         }
       }
-      const board = new Array(targetGrid.length).fill(null);
-      activeCells.forEach((idx, i) => { board[idx] = pool[i]; });
-      return board;
+      const b = new Array(targetGrid.length).fill(null);
+      activeCells.forEach((idx, i) => { b[idx] = pool[i]; });
+      return b;
     }
 
-    function startLevel(idx, ignoreSavedBoard = false) {
-      const maxUnlockedIdx = Math.min(LEVELS.length - 1, userSave.completedIds.length);
-      const requestedIdx = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
-      const safeIdx = Math.min(requestedIdx, maxUnlockedIdx);
-      userSave.currentLevelIdx = safeIdx;
-      persistSave();
+    function startLevel(idx, fresh = false) {
+      const maxU = Math.min(LEVELS.length - 1, userSave.completedIds.length);
+      const safe = Math.min(((idx % LEVELS.length) + LEVELS.length) % LEVELS.length, maxU);
+      userSave.currentLevelIdx = safe; persistSave();
 
-      const lvl = LEVELS[safeIdx];
-      const n = lvl.size;
-      const targetGrid = [];
-      const activeCells = [];
-
+      const lvl = LEVELS[safe], n = lvl.size;
+      const targetGrid = [], activeCells = [];
       for (let r = 0; r < n; r++) {
-        const rowStr = lvl.rows[r] || ''.padEnd(n, '.');
+        const s = lvl.rows[r] || ''.padEnd(n, '.');
         for (let c = 0; c < n; c++) {
-          const ch = rowStr[c];
-          const cellIdx = r * n + c;
-          if (ch && ch !== '.' && GEMS[ch]) {
-            targetGrid.push(ch);
-            activeCells.push(cellIdx);
-          } else {
-            targetGrid.push(null);
-          }
+          const ch = s[c];
+          if (ch && ch !== '.' && GEMS[ch]) { targetGrid.push(ch); activeCells.push(r * n + c); }
+          else targetGrid.push(null);
         }
       }
 
       let restored = null;
-      if (!ignoreSavedBoard) {
+      if (!fresh) {
         try {
-          const raw = localStorage.getItem(BOARD_SAVE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.levelId === lvl.id && parsed.boardGems.length === n * n) {
-              restored = parsed;
-            }
-          }
+          const r = JSON.parse(localStorage.getItem(BOARD_KEY) || 'null');
+          if (r && r.levelId === lvl.id && r.boardGems.length === n * n) restored = r;
         } catch (_) {}
       }
 
       state = {
-        level: lvl,
-        targetGrid,
-        activeCells,
-        boardGems: restored ? restored.boardGems : generateSolvableBoard(targetGrid, activeCells),
+        level: lvl, targetGrid, activeCells,
+        boardGems: restored ? restored.boardGems : generateBoard(targetGrid, activeCells),
         lockedMask: restored ? restored.lockedMask : new Array(n * n).fill(false),
-        unlockedSlots: restored ? restored.unlockedSlots : INITIAL_SHELF_SLOTS,
+        unlockedSlots: restored ? restored.unlockedSlots : INITIAL_SLOTS,
         completedColors: restored ? restored.completedColors : [],
-        shelf: restored ? restored.shelf : new Array(MAX_SHELF_SLOTS).fill(null),
-        selected: null,
-        moves: restored ? restored.moves : 0,
+        shelf: restored ? restored.shelf : new Array(MAX_SLOTS).fill(null),
+        selected: null, moves: restored ? restored.moves : 0,
         elapsedSec: restored ? (restored.elapsedSec || 0) : 0,
-        startTime: Date.now(),
-        history: [],
-        hintTarget: null,
-        justUnlockedSlots: [],
-        won: false,
-        busy: false
+        startTime: Date.now(), history: [], hintTarget: null, justUnlockedSlots: [], won: false
       };
-
+      zoom = 1; panX = 0; panY = 0; document.getElementById('zoom-btn').textContent = '1×';
+      flyingGems = []; particles = []; floaters = []; shimmerT = -1;
       document.getElementById('win-modal').classList.add('hidden');
-      renderAll();
+      updateUI();
+      renderShelf();
     }
 
-    function pushUndoSnapshot() {
+    function pushUndo() {
       state.history.push({
-        boardGems: [...state.boardGems],
-        lockedMask: [...state.lockedMask],
-        unlockedSlots: state.unlockedSlots,
-        completedColors: [...state.completedColors],
-        shelf: [...state.shelf],
-        moves: state.moves
+        boardGems: [...state.boardGems], lockedMask: [...state.lockedMask],
+        unlockedSlots: state.unlockedSlots, completedColors: [...state.completedColors],
+        shelf: [...state.shelf], moves: state.moves
       });
       if (state.history.length > 40) state.history.shift();
     }
 
     function undoMove() {
-      if (state.history.length === 0 || state.won || state.busy) return;
-      const snap = state.history.pop();
-      state.boardGems = snap.boardGems;
-      state.lockedMask = snap.lockedMask;
-      state.unlockedSlots = snap.unlockedSlots;
-      state.completedColors = snap.completedColors;
-      state.shelf = snap.shelf;
-      state.moves = snap.moves;
-      state.selected = null;
-      state.hintTarget = null;
-      sfx.pick();
-      persistBoardState();
-      renderAll();
+      if (!state.history.length || state.won) return;
+      Object.assign(state, state.history.pop());
+      state.selected = null; state.hintTarget = null;
+      sfx.pick(); persistBoard(); updateUI(); renderShelf();
     }
 
-    // Connected same-color cluster (8 directions)
-    function getConnectedBatch(startIdx) {
+    function getBatch(startIdx) {
       const color = state.boardGems[startIdx];
       if (!color || state.lockedMask[startIdx]) return [];
-      const n = state.level.size;
-      const visited = new Set([startIdx]);
-      const queue = [startIdx];
-      const batch = [];
-      while (queue.length > 0) {
-        const curr = queue.shift();
-        batch.push(curr);
+      const n = state.level.size, vis = new Set([startIdx]), q = [startIdx], out = [];
+      while (q.length) {
+        const curr = q.shift(); out.push(curr);
         const r = Math.floor(curr / n), c = curr % n;
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            if (dr === 0 && dc === 0) continue;
-            const nr = r + dr, nc = c + dc;
-            if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
-            const nb = nr * n + nc;
-            if (!visited.has(nb) && !state.lockedMask[nb] && state.boardGems[nb] === color) {
-              visited.add(nb);
-              queue.push(nb);
-            }
-          }
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
+          const nb = nr * n + nc;
+          if (!vis.has(nb) && !state.lockedMask[nb] && state.boardGems[nb] === color) { vis.add(nb); q.push(nb); }
         }
       }
-      return batch;
+      return out;
     }
 
-    function pickBatchPreservingConnectivity(indices, count) {
-      if (count >= indices.length) return [...indices];
-      if (count <= 0) return [];
-      const n = state.level.size;
-      const inSet = new Set(indices);
-      function getNeighbors(idx) {
-        const r = Math.floor(idx / n), c = idx % n, res = [];
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            if (dr === 0 && dc === 0) continue;
-            const nr = r + dr, nc = c + dc;
-            if (nr >= 0 && nr < n && nc >= 0 && nc < n) {
-              const nb = nr * n + nc;
-              if (inSet.has(nb)) res.push(nb);
-            }
-          }
-        }
-        return res;
-      }
-      let bestPicked = null, minIsolated = Infinity;
-      const sorted = [...indices].sort((a, b) => getNeighbors(a).length - getNeighbors(b).length);
-      for (const startNode of sorted.slice(0, Math.min(8, sorted.length))) {
-        const picked = [], visited = new Set([startNode]), queue = [startNode];
-        while (queue.length > 0 && picked.length < count) {
-          queue.sort((a, b) => getNeighbors(a).length - getNeighbors(b).length);
-          const curr = queue.shift();
-          picked.push(curr);
-          for (const nb of getNeighbors(curr)) {
-            if (!visited.has(nb)) { visited.add(nb); queue.push(nb); }
-          }
-        }
-        for (const idx of indices) {
-          if (!visited.has(idx) && picked.length < count) picked.push(idx);
-        }
-        const pSet = new Set(picked);
-        const isolated = indices.filter(i => !pSet.has(i)).filter(i => getNeighbors(i).filter(nb => !pSet.has(nb)).length === 0).length;
-        if (isolated < minIsolated) { minIsolated = isolated; bestPicked = picked; if (isolated === 0) break; }
-      }
-      return bestPicked || indices.slice(0, count);
+    function getOpenTargets(color) {
+      return state.activeCells.filter(i => !state.lockedMask[i] && state.boardGems[i] === null && state.targetGrid[i] === color);
     }
 
-    function getOpenMatchingCells(colorCode) {
-      return state.activeCells.filter(idx => !state.lockedMask[idx] && state.boardGems[idx] === null && state.targetGrid[idx] === colorCode);
-    }
-
-    function getOrderedTargetsFrom(startIdx, colorCode) {
-      const n = state.level.size;
-      const openSet = new Set(getOpenMatchingCells(colorCode));
+    function getOrderedTargets(startIdx, color) {
+      const n = state.level.size, openSet = new Set(getOpenTargets(color));
       if (!openSet.has(startIdx)) return Array.from(openSet);
-      const ordered = [], visited = new Set([startIdx]), queue = [startIdx];
-      while (queue.length > 0) {
-        const curr = queue.shift();
-        ordered.push(curr);
+      const ord = [], vis = new Set([startIdx]), q = [startIdx];
+      while (q.length) {
+        const curr = q.shift(); ord.push(curr);
         const r = Math.floor(curr / n), c = curr % n;
         for (const [nr, nc] of [[r-1,c],[r+1,c],[r,c-1],[r,c+1],[r-1,c-1],[r-1,c+1],[r+1,c-1],[r+1,c+1]]) {
           if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
           const nb = nr * n + nc;
-          if (!visited.has(nb) && openSet.has(nb)) { visited.add(nb); queue.push(nb); }
+          if (!vis.has(nb) && openSet.has(nb)) { vis.add(nb); q.push(nb); }
         }
       }
-      if (ordered.length < openSet.size) {
+      if (ord.length < openSet.size) {
         const sr = Math.floor(startIdx / n), sc = startIdx % n;
-        ordered.push(...Array.from(openSet).filter(i => !visited.has(i)).sort((a, b) =>
-          Math.hypot(Math.floor(a / n) - sr, (a % n) - sc) - Math.hypot(Math.floor(b / n) - sr, (b % n) - sc)
+        ord.push(...Array.from(openSet).filter(i => !vis.has(i)).sort((a,b) =>
+          Math.hypot(Math.floor(a/n)-sr, a%n-sc) - Math.hypot(Math.floor(b/n)-sr, b%n-sc)
         ));
       }
-      return ordered;
+      return ord;
     }
 
     // ==========================================
-    // 5. ACTIONS & ANIMATED FEEDBACK
+    // 4. INTERACTIONS
     // ==========================================
-    function selectBoardCell(cellIdx) {
-      if (state.won || state.busy) return;
-      const color = state.boardGems[cellIdx];
-      if (!color || state.lockedMask[cellIdx]) return;
-      state.hintTarget = null;
-      const batch = getConnectedBatch(cellIdx);
-      if (state.selected && state.selected.source === 'board' && state.selected.indices.includes(cellIdx)) {
-        state.selected = null;
-      } else {
-        state.selected = { source: 'board', indices: batch, color };
-      }
-      sfx.pick();
-      renderAll();
+    function cellCenter(idx) {
+      const n = state.level.size, cell = canvasSize / n;
+      const r = Math.floor(idx / n), c = idx % n;
+      return { x: (c + 0.5) * cell, y: (r + 0.5) * cell, cell };
     }
 
-    function selectShelfSlot(slotIdx) {
-      if (state.won || state.busy) return;
-      if (slotIdx >= state.unlockedSlots) {
-        sfx.invalid();
-        showToast('Låst fack! Slutför en färg för att låsa upp +4 fack.');
-        return;
+    function spawnBurst(x, y, hex, n = 5) {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 18 + Math.random() * 48;
+        particles.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, hex: i%2?hex:'#fff4c9', r: 1.5 + Math.random()*1.8 });
       }
-      state.hintTarget = null;
-      const slotColor = state.shelf[slotIdx];
-      if (slotColor !== null) {
-        if (state.selected && state.selected.source === 'shelf' && state.selected.slotIdx === slotIdx) {
+    }
+
+    function spawnFloater(text, x, y) {
+      floaters.push({ text, x, y, life: 1 });
+    }
+
+    function handleBoardTap(cellIdx) {
+      if (state.won) return;
+      const targetCode = state.targetGrid[cellIdx];
+      if (!targetCode) return;
+      const isLocked = state.lockedMask[cellIdx];
+      if (isLocked) return;
+
+      const gemCode = state.boardGems[cellIdx];
+      if (gemCode !== null) {
+        state.hintTarget = null;
+        const batch = getBatch(cellIdx);
+        if (state.selected && state.selected.source === 'board' && state.selected.indices.includes(cellIdx)) {
           state.selected = null;
         } else {
-          state.selected = { source: 'shelf', slotIdx, color: slotColor };
+          state.selected = { source: 'board', indices: batch, color: gemCode };
         }
-        sfx.pick();
-        renderAll();
-        return;
-      }
-      if (!state.selected) {
-        sfx.invalid();
-        showToast('Välj en ädelstensgrupp på brädet först.');
-        return;
-      }
-      if (state.selected.source === 'shelf') {
-        pushUndoSnapshot();
-        state.shelf[slotIdx] = state.selected.color;
-        state.shelf[state.selected.slotIdx] = null;
-        state.selected = null;
-        sfx.park();
-        persistBoardState();
-        renderAll();
+        sfx.pick(); updateUI();
         return;
       }
 
-      const emptyIndices = [slotIdx];
-      for (let i = 0; i < state.unlockedSlots; i++) {
-        if (i !== slotIdx && state.shelf[i] === null) emptyIndices.push(i);
-      }
-      const { indices, color } = state.selected;
-      const count = Math.min(indices.length, emptyIndices.length);
-      if (count <= 0) {
-        sfx.invalid();
-        showToast('Asken är full! Slutför en färg för att låsa upp fler fack.');
-        return;
-      }
+      // Empty recessed target
+      if (!state.selected) { sfx.invalid(); showToast('Välj en matchande ädelsten först.'); return; }
+      if (state.selected.color !== targetCode) { sfx.invalid(); showToast(`Facket kräver ${GEMS[targetCode].name}.`); return; }
 
-      const chosen = pickBatchPreservingConnectivity(indices, count);
-      const chosenSet = new Set(chosen);
-      pushUndoSnapshot();
-
-      const flightData = chosen.slice(0, 18).map((fromCell, i) => ({
-        fromRect: document.getElementById(`cell-${fromCell}`)?.getBoundingClientRect(),
-        toShelf: emptyIndices[i]
-      }));
-
-      for (let i = 0; i < count; i++) {
-        state.boardGems[chosen[i]] = null;
-        state.shelf[emptyIndices[i]] = color;
-      }
-      state.moves++;
-      const leftover = indices.filter(idx => !chosenSet.has(idx));
-      state.selected = leftover.length > 0 ? { source: 'board', indices: leftover, color } : null;
-      sfx.park();
-      persistBoardState();
-      renderAll();
-
-      flightData.forEach((f, idx) => {
-        const toRect = document.getElementById(`shelf-${f.toShelf}`)?.getBoundingClientRect();
-        if (f.fromRect && toRect) animateCurvedFlight(f.fromRect, toRect, color, idx * 32, false);
-      });
-    }
-
-    function sortShelfByColor() {
-      if (state.won || state.busy) return;
-      const occupied = state.shelf.slice(0, state.unlockedSlots).filter(Boolean);
-      if (occupied.length <= 1) return;
-      pushUndoSnapshot();
-      occupied.sort((a, b) => a.localeCompare(b));
-      for (let i = 0; i < state.unlockedSlots; i++) {
-        state.shelf[i] = occupied[i] || null;
-      }
-      state.selected = null;
-      sfx.pick();
-      persistBoardState();
-      renderAll();
-      showToast('Asken sorterades efter färg');
-    }
-
-    function checkColorCompletionAndUnlock(colorCode) {
-      if (state.completedColors.includes(colorCode)) return false;
-      const colorCells = state.activeCells.filter(idx => state.targetGrid[idx] === colorCode);
-      if (!colorCells.length || !colorCells.every(idx => state.lockedMask[idx])) return false;
-
-      state.completedColors.push(colorCode);
-      state.justUnlockedSlots = [];
-      let unlockedMsg = '';
-      if (state.unlockedSlots < MAX_SHELF_SLOTS) {
-        const prev = state.unlockedSlots;
-        state.unlockedSlots = Math.min(MAX_SHELF_SLOTS, state.unlockedSlots + UNLOCK_PER_COLOR);
-        for (let s = prev; s < state.unlockedSlots; s++) state.justUnlockedSlots.push(s);
-        unlockedMsg = ` • +${state.unlockedSlots - prev} fack upplåsta`;
-      }
-
-      sfx.colorComplete();
-      const tray = document.getElementById('board-tray');
-      tray.classList.remove('board-shake');
-      void tray.offsetWidth;
-      tray.classList.add('board-shake');
-      spawnFloatingLabel(`${GEMS[colorCode].name.toUpperCase()} KLAR!`, window.innerWidth / 2, window.innerHeight * 0.42);
-      showToast(`✨ ${GEMS[colorCode].name} klar${unlockedMsg}`);
-
-      setTimeout(() => {
-        colorCells.forEach((idx, i) => {
-          const el = document.getElementById(`cell-${idx}`);
-          if (el) {
-            setTimeout(() => {
-              el.querySelector('.gem-wrap')?.classList.add('wave-flash');
-              if (i % 6 === 0) spawnSparkles(el.getBoundingClientRect(), '#ffe599', 3);
-            }, (i % 16) * 28);
-          }
-        });
-      }, 120);
-      return true;
-    }
-
-    function placeIntoTargetCell(targetIdx) {
-      if (state.won || state.busy) return;
-      if (state.lockedMask[targetIdx] || state.boardGems[targetIdx] !== null) return;
-      const baseColor = state.targetGrid[targetIdx];
-      if (!baseColor) return;
-      if (!state.selected) {
-        sfx.invalid();
-        showToast('Välj en matchande ädelsten först.');
-        return;
-      }
-      if (state.selected.color !== baseColor) {
-        sfx.invalid();
-        showToast(`Färgen matchar inte — facket kräver ${GEMS[baseColor].name}.`);
-        return;
-      }
-
-      const orderedTargets = getOrderedTargetsFrom(targetIdx, baseColor);
-      pushUndoSnapshot();
-      state.hintTarget = null;
-      state.justUnlockedSlots = [];
-
-      let usedCount = 0;
-      const flights = [];
+      const ordered = getOrderedTargets(cellIdx, targetCode);
+      pushUndo(); state.hintTarget = null; state.justUnlockedSlots = [];
+      let count = 0;
+      const now = performance.now();
 
       if (state.selected.source === 'board') {
         const { indices, color } = state.selected;
-        usedCount = Math.min(indices.length, orderedTargets.length);
-        const chosen = pickBatchPreservingConnectivity(indices, usedCount);
-        const chosenSet = new Set(chosen);
-        chosen.forEach((cIdx, i) => {
-          flights.push({ fromRect: document.getElementById(`cell-${cIdx}`)?.getBoundingClientRect(), tIdx: orderedTargets[i] });
-          state.boardGems[cIdx] = null;
-          state.lockedMask[orderedTargets[i]] = true;
+        count = Math.min(indices.length, ordered.length);
+        const chosen = indices.slice(0, count);
+        const cSet = new Set(chosen);
+        chosen.forEach((fIdx, i) => {
+          const from = cellCenter(fIdx), to = cellCenter(ordered[i]);
+          if (i < 22) flyingGems.push({ x0: from.x, y0: from.y, x1: to.x, y1: to.y, color, start: now + i * 28, dur: 320, step: i });
+          state.boardGems[fIdx] = null;
+          state.lockedMask[ordered[i]] = true;
         });
-        const remaining = indices.filter(idx => !chosenSet.has(idx));
-        state.selected = remaining.length > 0 ? { source: 'board', indices: remaining, color } : null;
+        const rem = indices.filter(i => !cSet.has(i));
+        state.selected = rem.length ? { source: 'board', indices: rem, color } : null;
       } else {
         const { color } = state.selected;
-        const allSlots = [];
-        for (let i = 0; i < state.unlockedSlots; i++) {
-          if (state.shelf[i] === color) allSlots.push(i);
+        const slots = [];
+        for (let i = 0; i < state.unlockedSlots; i++) if (state.shelf[i] === color) slots.push(i);
+        const ordSlots = [state.selected.slotIdx, ...slots.filter(i => i !== state.selected.slotIdx)];
+        count = Math.min(ordSlots.length, ordered.length);
+        for (let i = 0; i < count; i++) {
+          const to = cellCenter(ordered[i]);
+          if (i < 22) flyingGems.push({ x0: canvasSize/2, y0: canvasSize + 24, x1: to.x, y1: to.y, color, start: now + i * 28, dur: 340, step: i });
+          state.shelf[ordSlots[i]] = null;
+          state.lockedMask[ordered[i]] = true;
         }
-        const orderedSlots = [state.selected.slotIdx, ...allSlots.filter(i => i !== state.selected.slotIdx)];
-        usedCount = Math.min(orderedSlots.length, orderedTargets.length);
-        for (let i = 0; i < usedCount; i++) {
-          flights.push({ fromRect: document.getElementById(`shelf-${orderedSlots[i]}`)?.getBoundingClientRect(), tIdx: orderedTargets[i] });
-          state.shelf[orderedSlots[i]] = null;
-          state.lockedMask[orderedTargets[i]] = true;
-        }
-        const nextSame = state.shelf.findIndex((c, i) => i < state.unlockedSlots && c === color);
-        state.selected = nextSame !== -1 ? { source: 'shelf', slotIdx: nextSame, color } : null;
+        const next = state.shelf.findIndex((c, i) => i < state.unlockedSlots && c === color);
+        state.selected = next !== -1 ? { source: 'shelf', slotIdx: next, color } : null;
       }
 
       state.moves++;
-      const colorDone = checkColorCompletionAndUnlock(baseColor);
-      persistBoardState();
-      renderAll();
-
-      const destRectSample = document.getElementById(`cell-${targetIdx}`)?.getBoundingClientRect();
-      if (usedCount >= 3 && destRectSample && !colorDone) {
-        spawnFloatingLabel(`+${usedCount}!`, destRectSample.left + destRectSample.width / 2, destRectSample.top);
-      }
-
-      flights.slice(0, 18).forEach((f, idx) => {
-        const toRect = document.getElementById(`cell-${f.tIdx}`)?.getBoundingClientRect();
-        if (f.fromRect && toRect) {
-          animateCurvedFlight(f.fromRect, toRect, baseColor, idx * 36, true, idx);
-        }
-      });
-      if (!flights.length) sfx.crystalLand(0);
+      const dest = cellCenter(cellIdx);
+      if (count >= 3) spawnFloater(`+${count}!`, dest.x, dest.y);
+      sfx.land(0);
+      checkColorComplete(targetCode);
+      persistBoard();
+      updateUI();
+      renderShelf();
       checkWin();
     }
 
-    function animateCurvedFlight(fromRect, toRect, colorCode, delayMs, isLock, stepIdx = 0) {
-      const size = Math.max(10, Math.min(18, Math.max(fromRect.width, toRect.width) * 1.15));
-      const el = document.createElement('div');
-      el.className = 'flying-gem';
-      el.style.width = `${size}px`;
-      el.style.height = `${size}px`;
-      el.style.left = `${fromRect.left + (fromRect.width - size) / 2}px`;
-      el.style.top = `${fromRect.top + (fromRect.height - size) / 2}px`;
-      el.innerHTML = getGemSVG(colorCode, isLock);
-      document.body.appendChild(el);
-
-      const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
-      const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
-      const arc = -Math.min(55, Math.max(18, Math.hypot(dx, dy) * 0.25));
-
-      setTimeout(() => {
-        const anim = el.animate([
-          { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
-          { transform: `translate3d(${dx * 0.5}px, ${dy * 0.5 + arc}px, 0) scale(1.28)`, opacity: 1, offset: 0.5 },
-          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.95)`, opacity: 0.9 }
-        ], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-
-        anim.onfinish = () => {
-          el.remove();
-          if (isLock) {
-            if (stepIdx < 8) sfx.crystalLand(stepIdx);
-            spawnSparkles(toRect, GEMS[colorCode].hex, 3);
-          }
-        };
-      }, delayMs);
-    }
-
-    function spawnSparkles(rect, hexColor, count = 4) {
-      if (!rect) return;
-      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'sparkle-particle';
-        dot.style.backgroundColor = i % 2 === 0 ? '#fff6d6' : hexColor;
-        dot.style.boxShadow = `0 0 6px ${hexColor}`;
-        dot.style.left = `${cx}px`;
-        dot.style.top = `${cy}px`;
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const dist = 16 + Math.random() * 22;
-        dot.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        dot.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-        document.body.appendChild(dot);
-        setTimeout(() => dot.remove(), 520);
+    function checkColorComplete(color) {
+      if (state.completedColors.includes(color)) return;
+      const cells = state.activeCells.filter(i => state.targetGrid[i] === color);
+      if (!cells.length || !cells.every(i => state.lockedMask[i])) return;
+      state.completedColors.push(color);
+      waveColors[color] = performance.now();
+      let msg = '';
+      if (state.unlockedSlots < MAX_SLOTS) {
+        const prev = state.unlockedSlots;
+        state.unlockedSlots = Math.min(MAX_SLOTS, state.unlockedSlots + UNLOCK_STEP);
+        for (let s = prev; s < state.unlockedSlots; s++) state.justUnlockedSlots.push(s);
+        msg = ` • +${state.unlockedSlots - prev} fack`;
       }
+      sfx.colorDone();
+      spawnFloater(`${GEMS[color].name.toUpperCase()} KLAR!`, canvasSize/2, canvasSize/2);
+      showToast(`✨ ${GEMS[color].name} klar${msg}`);
     }
 
-    function spawnFloatingLabel(text, x, y) {
-      const el = document.createElement('div');
-      el.className = 'floating-label text-base tracking-wide';
-      el.textContent = text;
-      el.style.left = `${Math.max(80, Math.min(window.innerWidth - 80, x))}px`;
-      el.style.top = `${Math.max(80, y)}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 980);
-    }
-
-    function spawnConfetti() {
-      const colors = ['#c9a25e', '#f5d98a', '#ea5c9c', '#0fb2cf', '#0fa974', '#ffffff'];
-      for (let i = 0; i < 42; i++) {
-        const p = document.createElement('div');
-        p.className = 'confetti-piece';
-        p.style.left = `${Math.random() * 100}vw`;
-        p.style.backgroundColor = colors[i % colors.length];
-        p.style.animationDelay = `${Math.random() * 0.7}s`;
-        p.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
-        document.body.appendChild(p);
-        setTimeout(() => p.remove(), 3200);
+    function selectShelf(idx) {
+      if (state.won) return;
+      if (idx >= state.unlockedSlots) { sfx.invalid(); showToast('Slutför en färg för att låsa upp fler fack.'); return; }
+      state.hintTarget = null;
+      const sc = state.shelf[idx];
+      if (sc !== null) {
+        state.selected = (state.selected && state.selected.source === 'shelf' && state.selected.slotIdx === idx)
+          ? null : { source: 'shelf', slotIdx: idx, color: sc };
+        sfx.pick(); updateUI(); renderShelf(); return;
       }
+      if (!state.selected) { sfx.invalid(); showToast('Välj en ädelstensgrupp på brädet först.'); return; }
+      if (state.selected.source === 'shelf') {
+        pushUndo(); state.shelf[idx] = state.selected.color; state.shelf[state.selected.slotIdx] = null;
+        state.selected = null; sfx.park(); persistBoard(); updateUI(); renderShelf(); return;
+      }
+      const empties = [idx];
+      for (let i = 0; i < state.unlockedSlots; i++) if (i !== idx && state.shelf[i] === null) empties.push(i);
+      const { indices, color } = state.selected;
+      const count = Math.min(indices.length, empties.length);
+      if (!count) { sfx.invalid(); showToast('Förvaringsasken är full!'); return; }
+      pushUndo();
+      const chosen = indices.slice(0, count), cSet = new Set(chosen);
+      for (let i = 0; i < count; i++) { state.boardGems[chosen[i]] = null; state.shelf[empties[i]] = color; }
+      state.moves++;
+      const rem = indices.filter(i => !cSet.has(i));
+      state.selected = rem.length ? { source: 'board', indices: rem, color } : null;
+      sfx.park(); persistBoard(); updateUI(); renderShelf();
     }
 
-    // ==========================================
-    // 6. BOOSTERS (HINT & SHUFFLE)
-    // ==========================================
+    function sortShelf() {
+      const occ = state.shelf.slice(0, state.unlockedSlots).filter(Boolean);
+      if (occ.length <= 1) return;
+      pushUndo(); occ.sort((a,b) => a.localeCompare(b));
+      for (let i = 0; i < state.unlockedSlots; i++) state.shelf[i] = occ[i] || null;
+      state.selected = null; sfx.pick(); persistBoard(); updateUI(); renderShelf();
+    }
+
     function triggerHint() {
-      if (state.won || state.busy) return;
+      if (state.won) return;
       for (let s = 0; s < state.unlockedSlots; s++) {
         const c = state.shelf[s];
-        if (c && getOpenMatchingCells(c).length > 0) {
+        if (c && getOpenTargets(c).length) {
           state.selected = { source: 'shelf', slotIdx: s, color: c };
-          state.hintTarget = { type: 'cell', index: getOpenMatchingCells(c)[0] };
-          sfx.pick(); renderAll();
-          showToast(`Tips: Placera ${GEMS[c].name} på det lysande facket!`);
-          return;
+          state.hintTarget = { type: 'cell', index: getOpenTargets(c)[0] };
+          sfx.pick(); updateUI(); renderShelf();
+          showToast(`Tips: Placera ${GEMS[c].name} på det lysande facket.`); return;
         }
       }
-      for (const idx of state.activeCells) {
-        const c = state.boardGems[idx];
-        if (c && !state.lockedMask[idx] && getOpenMatchingCells(c).length > 0) {
-          state.selected = { source: 'board', indices: getConnectedBatch(idx), color: c };
-          state.hintTarget = { type: 'cell', index: getOpenMatchingCells(c)[0] };
-          sfx.pick(); renderAll();
-          showToast(`Tips: Flytta ${GEMS[c].name} till det matchande facket!`);
-          return;
+      for (const i of state.activeCells) {
+        const c = state.boardGems[i];
+        if (c && !state.lockedMask[i] && getOpenTargets(c).length) {
+          state.selected = { source: 'board', indices: getBatch(i), color: c };
+          state.hintTarget = { type: 'cell', index: getOpenTargets(c)[0] };
+          sfx.pick(); updateUI();
+          showToast(`Tips: Flytta ${GEMS[c].name} till rätt fack.`); return;
         }
       }
-      const shelfColors = new Set(state.shelf.filter(Boolean));
-      let bestIdx = state.activeCells.find(idx => !state.lockedMask[idx] && state.boardGems[idx] !== null && shelfColors.has(state.targetGrid[idx]));
-      if (bestIdx === undefined) bestIdx = state.activeCells.find(idx => !state.lockedMask[idx] && state.boardGems[idx] !== null);
-      if (bestIdx !== undefined) {
-        const c = state.boardGems[bestIdx];
-        state.selected = { source: 'board', indices: getConnectedBatch(bestIdx), color: c };
+      const best = state.activeCells.find(i => !state.lockedMask[i] && state.boardGems[i] !== null);
+      if (best !== undefined) {
+        state.selected = { source: 'board', indices: getBatch(best), color: state.boardGems[best] };
         state.hintTarget = { type: 'shelf' };
-        sfx.pick(); renderAll();
-        showToast('Tips: Parkera gruppen i förvaringsasken för att blotta nya fack.');
+        sfx.pick(); updateUI(); renderShelf();
+        showToast('Tips: Parkera gruppen i förvaringsasken.');
       }
     }
 
     function triggerShuffle() {
-      if (state.won || state.busy) return;
-      const unplaced = state.activeCells.filter(idx => !state.lockedMask[idx] && state.boardGems[idx] !== null);
-      if (unplaced.length <= 1) {
-        sfx.invalid();
-        showToast('För få stenar kvar att blanda.');
-        return;
-      }
-      pushUndoSnapshot();
-      const pool = unplaced.map(idx => state.boardGems[idx]);
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      for (let i = 0; i < unplaced.length; i++) {
-        if (pool[i] === state.targetGrid[unplaced[i]]) {
-          const swap = (i + 1) % unplaced.length;
-          [pool[i], pool[swap]] = [pool[swap], pool[i]];
-        }
-      }
-      unplaced.forEach((idx, i) => { state.boardGems[idx] = pool[i]; });
-      state.selected = null;
-      state.hintTarget = null;
-      state.moves++;
-      sfx.pick();
-      persistBoardState();
-      renderAll();
-      showToast('Oplacerade ädelstenar blandades');
+      if (state.won) return;
+      const un = state.activeCells.filter(i => !state.lockedMask[i] && state.boardGems[i] !== null);
+      if (un.length <= 1) return;
+      pushUndo();
+      const pool = un.map(i => state.boardGems[i]);
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      un.forEach((idx, i) => { state.boardGems[idx] = pool[i]; });
+      state.selected = null; state.hintTarget = null; state.moves++;
+      sfx.pick(); persistBoard(); updateUI(); showToast('Ädelstenarna blandades');
     }
 
     // ==========================================
-    // 7. WIN, PNG EXPORT & COLLECTION
+    // 5. HIGH-DPI CANVAS RENDERER (60 FPS)
     // ==========================================
-    function checkWin() {
-      if (!state.activeCells.every(idx => state.lockedMask[idx]) || state.won) return;
-      state.won = true;
-      state.elapsedSec += Math.floor((Date.now() - state.startTime) / 1000);
-      if (!userSave.completedIds.includes(state.level.id)) {
-        userSave.completedIds.push(state.level.id);
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvasSize = Math.floor(Math.min(rect.width, rect.height));
+      canvas.width = canvasSize * dpr;
+      canvas.height = canvasSize * dpr;
+    }
+
+    function drawFacetedGem(x, y, r, g, isLocked, isSelected, flashAmt) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (isSelected) ctx.scale(1.22, 1.22);
+
+      // Hex / brilliant silhouette
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 2;
+        const px = Math.cos(a) * r, py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
-      persistSave();
-      try { localStorage.removeItem(BOARD_SAVE_KEY); } catch (_) {}
+      ctx.closePath();
+      ctx.fillStyle = g.hex;
+      ctx.fill();
 
-      const shimmer = document.getElementById('shimmer-layer');
-      shimmer.classList.remove('active');
-      void shimmer.offsetWidth;
-      shimmer.classList.add('active');
-      sfx.win();
-      spawnConfetti();
-      setTimeout(openWinModal, 950);
-    }
+      // Top bright facet
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.lineTo(Math.cos(-Math.PI/6)*r, Math.sin(-Math.PI/6)*r);
+      ctx.lineTo(0, -r*0.2);
+      ctx.lineTo(Math.cos(-5*Math.PI/6)*r, Math.sin(-5*Math.PI/6)*r);
+      ctx.closePath();
+      ctx.fillStyle = g.hi;
+      ctx.globalAlpha = isLocked ? 0.72 : 0.56;
+      ctx.fill();
 
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${m}:${String(s).padStart(2, '0')}`;
-    }
+      // Bottom deep facet
+      ctx.beginPath();
+      ctx.moveTo(0, r);
+      ctx.lineTo(Math.cos(Math.PI/6)*r, Math.sin(Math.PI/6)*r);
+      ctx.lineTo(0, r*0.22);
+      ctx.lineTo(Math.cos(5*Math.PI/6)*r, Math.sin(5*Math.PI/6)*r);
+      ctx.closePath();
+      ctx.fillStyle = g.lo;
+      ctx.globalAlpha = 0.65;
+      ctx.fill();
 
-    function openWinModal() {
-      document.getElementById('win-artwork-title').textContent = state.level.name;
-      document.getElementById('win-stats-text').textContent = `${state.moves} drag • ${formatTime(state.elapsedSec)}`;
-      const box = document.getElementById('win-artwork-preview');
-      box.innerHTML = '';
-      const n = state.level.size;
-      const mini = document.createElement('div');
-      mini.className = 'w-full h-full grid gap-[0.5px]';
-      mini.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
-      mini.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
-      state.targetGrid.forEach(code => {
-        const px = document.createElement('div');
-        if (code) {
-          px.style.backgroundColor = GEMS[code].hex;
-          px.className = 'rounded-[1px]';
-        }
-        mini.appendChild(px);
-      });
-      box.appendChild(mini);
-      document.getElementById('next-level-btn').textContent =
-        state.level.id >= LEVELS.length ? 'Alla 50 klarade! Spela om Nivå 1' : `Nästa nivå (${state.level.id + 1}) ➜`;
-      document.getElementById('win-modal').classList.remove('hidden');
-    }
+      // Specular sparkle dot
+      ctx.globalAlpha = isLocked ? 0.92 : 0.75;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-r*0.26, -r*0.28, Math.max(0.8, r*0.2), 0, Math.PI*2);
+      ctx.fill();
 
-    function exportArtworkPNG() {
-      const n = state.level.size;
-      const scale = 24;
-      const pad = 48;
-      const canvas = document.createElement('canvas');
-      canvas.width = n * scale + pad * 2;
-      canvas.height = n * scale + pad * 2 + 40;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#241911';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = '#c9a25e';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          const code = state.targetGrid[r * n + c];
-          if (!code) continue;
-          const x = pad + c * scale + scale / 2;
-          const y = pad + r * scale + scale / 2;
-          ctx.beginPath();
-          ctx.arc(x, y, scale * 0.44, 0, Math.PI * 2);
-          ctx.fillStyle = GEMS[code].hex;
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(x - scale * 0.14, y - scale * 0.14, scale * 0.16, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255,255,255,0.55)';
-          ctx.fill();
-        }
+      if (flashAmt > 0) {
+        ctx.globalAlpha = flashAmt * 0.85;
+        ctx.fillStyle = '#fff5c8';
+        ctx.beginPath(); ctx.arc(0, 0, r * 1.15, 0, Math.PI*2); ctx.fill();
       }
-      ctx.fillStyle = '#f5e6c8';
-      ctx.font = 'bold 28px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(state.level.name, canvas.width / 2, canvas.height - 34);
-      const a = document.createElement('a');
-      a.download = `jewel-mosaic-${state.level.id}.png`;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      showToast('Konstverket sparades som PNG!');
+
+      if (isSelected) {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#fff3c4';
+        ctx.lineWidth = Math.max(1, r * 0.22);
+        ctx.beginPath(); ctx.arc(0, 0, r * 1.05, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
     }
 
-    function openGalleryModal() {
-      const grid = document.getElementById('gallery-grid');
-      grid.innerHTML = '';
-      const maxUnlockedIdx = Math.min(LEVELS.length - 1, userSave.completedIds.length);
-      document.getElementById('gallery-progress-text').textContent = `${userSave.completedIds.length} av ${LEVELS.length}`;
+    function renderLoop(now) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, canvasSize, canvasSize);
 
-      LEVELS.forEach((lvl, idx) => {
-        const done = userSave.completedIds.includes(lvl.id);
-        const isUnlocked = idx <= maxUnlockedIdx || done;
-        const card = document.createElement('button');
-        card.className = 'p-2 rounded-2xl border text-center flex flex-col items-center gap-1 relative transition active:scale-95 ' +
-          (!isUnlocked
-            ? 'border-[#d5c5ae] bg-[#e6dac7]/60 opacity-60 cursor-not-allowed'
-            : idx === userSave.currentLevelIdx
-              ? 'border-[#c9a25e] bg-[#efe2cc] shadow-md'
-              : 'border-[#d4c0a1] bg-[#f8f1e5]');
+      if (state.level) {
+        ctx.save();
+        ctx.translate(canvasSize/2 + panX, canvasSize/2 + panY);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-canvasSize/2, -canvasSize/2);
 
-        const n = lvl.size;
-        const thumb = document.createElement('div');
-        thumb.className = 'w-14 h-14 p-0.5 rounded-lg bg-[#241911] grid gap-[0.5px] relative';
-        thumb.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
-        thumb.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            const px = document.createElement('div');
-            const ch = lvl.rows[r][c];
-            if (ch && ch !== '.' && GEMS[ch]) {
-              px.style.backgroundColor = isUnlocked ? GEMS[ch].hex : '#6e5c4a';
-              px.style.opacity = done ? '1' : (isUnlocked ? '0.6' : '0.35');
-              px.className = 'rounded-[0.5px]';
+        const n = state.level.size, cell = canvasSize / n, r = cell * 0.44;
+        const selSet = (state.selected && state.selected.source === 'board') ? new Set(state.selected.indices) : null;
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
+
+        for (let i = 0; i < n * n; i++) {
+          const target = state.targetGrid[i];
+          if (!target) continue;
+          const row = Math.floor(i / n), col = i % n;
+          const cx = (col + 0.5) * cell, cy = (row + 0.5) * cell;
+          const isLocked = state.lockedMask[i];
+          const gem = state.boardGems[i];
+
+          if (isLocked) {
+            const wt = waveColors[target] ? Math.max(0, 1 - (now - waveColors[target]) / 700) : 0;
+            drawFacetedGem(cx, cy, r * 1.04, GEMS[target], true, false, wt);
+          } else if (gem === null) {
+            const valid = state.selected && state.selected.color === target;
+            const hint = state.hintTarget && state.hintTarget.type === 'cell' && state.hintTarget.index === i;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * (valid ? 0.92 + pulse * 0.1 : 0.85), 0, Math.PI * 2);
+            ctx.fillStyle = GEMS[target].hex;
+            ctx.globalAlpha = valid ? 0.95 : 0.55;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            if (valid || hint) {
+              ctx.strokeStyle = '#fff5cf';
+              ctx.lineWidth = Math.max(1, cell * 0.12);
+              ctx.stroke();
             }
-            thumb.appendChild(px);
+            if (userSave.symbols && cell >= 8) {
+              ctx.fillStyle = 'rgba(255,255,255,0.85)';
+              ctx.font = `bold ${Math.floor(cell*0.5)}px sans-serif`;
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText(GEMS[target].sym, cx, cy + 0.5);
+            }
+          } else {
+            const isSel = selSet && selSet.has(i);
+            drawFacetedGem(cx, cy - (isSel ? 1.5 : 0), r * 0.96, GEMS[gem], false, isSel, 0);
           }
         }
-        const title = document.createElement('div');
-        title.className = 'text-[10px] font-extrabold text-[#4a3525] truncate w-full';
-        title.textContent = !isUnlocked ? `Låst ${lvl.id}` : done ? `✓ ${lvl.name}` : `Nivå ${lvl.id}`;
-        card.appendChild(thumb);
-        card.appendChild(title);
-        card.addEventListener('click', () => {
-          if (!isUnlocked) { sfx.invalid(); showToast(`Klara nivå ${maxUnlockedIdx + 1} först.`); return; }
-          document.getElementById('gallery-modal').classList.add('hidden');
-          startLevel(idx);
+
+        // Flying curved gems
+        flyingGems = flyingGems.filter(fg => {
+          const t = (now - fg.start) / fg.dur;
+          if (t < 0) return true;
+          if (t >= 1) {
+            spawnBurst(fg.x1, fg.y1, GEMS[fg.color].hex, 4);
+            if (fg.step > 0 && fg.step < 9) sfx.land(fg.step);
+            return false;
+          }
+          const e = 1 - Math.pow(1 - t, 3);
+          const x = fg.x0 + (fg.x1 - fg.x0) * e;
+          const y = fg.y0 + (fg.y1 - fg.y0) * e - Math.sin(t * Math.PI) * 32;
+          drawFacetedGem(x, y, Math.max(4, canvasSize / state.level.size * 0.55), GEMS[fg.color], true, false, 0.25);
+          return true;
         });
-        grid.appendChild(card);
-      });
-      document.getElementById('gallery-modal').classList.remove('hidden');
-    }
 
-    // ==========================================
-    // 8. RENDERING
-    // ==========================================
-    function renderBoard() {
-      const gridEl = document.getElementById('puzzle-grid');
-      const n = state.level.size;
-      gridEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
-      gridEl.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
-      const frag = document.createDocumentFragment();
-      const showSym = !!userSave.symbols;
+        // Sparkles
+        particles = particles.filter(p => {
+          p.life -= 0.04;
+          if (p.life <= 0) return false;
+          p.x += p.vx * 0.016; p.y += p.vy * 0.016;
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.hex;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+          return true;
+        });
 
-      for (let i = 0; i < n * n; i++) {
-        const targetCode = state.targetGrid[i];
-        const cell = document.createElement('div');
-        cell.id = `cell-${i}`;
-        if (!targetCode) { cell.className = 'pointer-events-none'; frag.appendChild(cell); continue; }
+        // Floating labels
+        floaters = floaters.filter(f => {
+          f.life -= 0.02; if (f.life <= 0) return false;
+          f.y -= 0.65;
+          ctx.globalAlpha = f.life;
+          ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.strokeStyle = 'rgba(40,24,10,0.85)'; ctx.lineWidth = 4;
+          ctx.strokeText(f.text, f.x, f.y);
+          ctx.fillStyle = '#fff9e6';
+          ctx.fillText(f.text, f.x, f.y);
+          ctx.globalAlpha = 1;
+          return true;
+        });
 
-        const isLocked = state.lockedMask[i];
-        const unplacedCode = state.boardGems[i];
-        const isSelected = state.selected && state.selected.source === 'board' && state.selected.indices.includes(i);
-        const isValidOpenBase = !isLocked && unplacedCode === null && state.selected && state.selected.color === targetCode;
-        const isHintCell = state.hintTarget && state.hintTarget.type === 'cell' && state.hintTarget.index === i;
-
-        if (isLocked) {
-          cell.className = 'gem-wrap locked-gem';
-          cell.innerHTML = getGemSVG(targetCode, true);
-        } else if (unplacedCode === null) {
-          cell.style.backgroundColor = GEMS[targetCode].hex;
-          cell.className = 'cell-base cursor-pointer ' + (isValidOpenBase ? 'valid-target ' : 'opacity-70 ') + (isHintCell ? 'valid-target' : '');
-          if (showSym) cell.innerHTML = `<span class="a11y-sym">${GEMS[targetCode].sym}</span>`;
-          cell.addEventListener('click', () => placeIntoTargetCell(i));
-        } else {
-          cell.className = 'gem-wrap cursor-pointer ' + (isSelected ? 'selected-lift' : '');
-          cell.innerHTML = getGemSVG(unplacedCode, false);
-          cell.addEventListener('click', () => selectBoardCell(i));
+        // Shimmer sweep on win
+        if (shimmerT >= 0) {
+          shimmerT += 0.018;
+          if (shimmerT > 1.3) shimmerT = -1;
+          else {
+            const sx = (shimmerT * 1.6 - 0.3) * canvasSize;
+            const grad = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0);
+            grad.addColorStop(0, 'rgba(255,244,200,0)');
+            grad.addColorStop(0.5, 'rgba(255,244,200,0.45)');
+            grad.addColorStop(1, 'rgba(255,244,200,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvasSize, canvasSize);
+          }
         }
-        frag.appendChild(cell);
+
+        ctx.restore();
       }
-      gridEl.innerHTML = '';
-      gridEl.appendChild(frag);
+      requestAnimationFrame(renderLoop);
     }
 
+    // Pointer handling (tap + pan when zoomed)
+    let pDown = null, dragged = false;
+    canvas.addEventListener('pointerdown', e => {
+      pDown = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+      dragged = false;
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!pDown || zoom <= 1) return;
+      const dx = e.clientX - pDown.x, dy = e.clientY - pDown.y;
+      if (Math.hypot(dx, dy) > 6) {
+        dragged = true;
+        const limit = (canvasSize * (zoom - 1)) / 2;
+        panX = Math.max(-limit, Math.min(limit, pDown.px + dx));
+        panY = Math.max(-limit, Math.min(limit, pDown.py + dy));
+      }
+    });
+    canvas.addEventListener('pointerup', e => {
+      if (!pDown || dragged) { pDown = null; return; }
+      const rect = canvas.getBoundingClientRect();
+      let mx = (e.clientX - rect.left) * (canvasSize / rect.width);
+      let my = (e.clientY - rect.top) * (canvasSize / rect.height);
+      mx = (mx - canvasSize/2 - panX) / zoom + canvasSize/2;
+      my = (my - canvasSize/2 - panY) / zoom + canvasSize/2;
+      const n = state.level.size, cell = canvasSize / n;
+      const col = Math.floor(mx / cell), row = Math.floor(my / cell);
+      if (col >= 0 && col < n && row >= 0 && row < n) handleBoardTap(row * n + col);
+      pDown = null;
+    });
+
+    // ==========================================
+    // 6. DOM UI, SHELF & MODALS
+    // ==========================================
     function renderShelf() {
-      const shelfEl = document.getElementById('shelf-slots');
-      const occupiedCount = state.shelf.slice(0, state.unlockedSlots).filter(Boolean).length;
-      document.getElementById('shelf-counter').textContent = `${occupiedCount} / ${state.unlockedSlots} (max ${MAX_SHELF_SLOTS})`;
-      const waitingForPark = state.selected && state.selected.source === 'board';
-      const isHintShelf = state.hintTarget && state.hintTarget.type === 'shelf';
+      const el = document.getElementById('shelf-slots');
+      const occ = state.shelf.slice(0, state.unlockedSlots).filter(Boolean).length;
+      document.getElementById('shelf-counter').textContent = `${occ} / ${state.unlockedSlots} (max ${MAX_SLOTS})`;
+      const wait = state.selected && state.selected.source === 'board';
       const frag = document.createDocumentFragment();
-
-      for (let i = 0; i < MAX_SHELF_SLOTS; i++) {
-        const isUnlocked = i < state.unlockedSlots;
-        const gemCode = state.shelf[i];
-        const pocket = document.createElement('button');
-        pocket.type = 'button';
-        pocket.id = `shelf-${i}`;
-
-        if (!isUnlocked) {
-          pocket.className = 'shelf-pocket-locked aspect-square w-full cursor-not-allowed';
-          pocket.addEventListener('click', () => selectShelfSlot(i));
-        } else if (gemCode) {
-          const isSelectedShelf = state.selected && state.selected.source === 'shelf' && state.selected.slotIdx === i;
-          pocket.className = 'shelf-pocket aspect-square w-full cursor-pointer p-[1px]';
-          const wrap = document.createElement('div');
-          wrap.className = 'gem-wrap ' + (isSelectedShelf ? 'selected-lift' : '');
-          wrap.innerHTML = getGemSVG(gemCode, false);
-          pocket.appendChild(wrap);
-          pocket.addEventListener('click', () => selectShelfSlot(i));
+      for (let i = 0; i < MAX_SLOTS; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const un = i < state.unlockedSlots, c = state.shelf[i];
+        if (!un) b.className = 'shelf-pocket-locked aspect-square w-full';
+        else if (c) {
+          b.className = 'shelf-pocket aspect-square w-full cursor-pointer';
+          const g = document.createElement('div');
+          g.className = 'shelf-gem ' + ((state.selected && state.selected.source === 'shelf' && state.selected.slotIdx === i) ? 'selected' : '');
+          g.style.backgroundColor = GEMS[c].hex;
+          b.appendChild(g);
         } else {
-          const unlockedClass = state.justUnlockedSlots.includes(i) ? 'just-unlocked ' : '';
-          pocket.className = 'shelf-pocket aspect-square w-full cursor-pointer ' + unlockedClass + (waitingForPark ? 'park-ready ' : '') + (isHintShelf ? 'animate-pulse ring-2 ring-[#c9a25e]' : '');
-          pocket.addEventListener('click', () => selectShelfSlot(i));
+          b.className = 'shelf-pocket aspect-square w-full cursor-pointer ' + (wait ? 'park-ready ' : '') + (state.justUnlockedSlots.includes(i) ? 'just-unlocked' : '');
         }
-        frag.appendChild(pocket);
+        b.addEventListener('click', () => selectShelf(i));
+        frag.appendChild(b);
       }
-      shelfEl.innerHTML = '';
-      shelfEl.appendChild(frag);
+      el.innerHTML = ''; el.appendChild(frag);
     }
 
-    function updateHeaderAndStatus() {
+    function updateUI() {
       document.getElementById('level-title').textContent = `Nivå ${state.level.id}`;
       document.getElementById('artwork-name').textContent = state.level.name;
       document.getElementById('completed-count').textContent = userSave.completedIds.length;
       document.getElementById('total-count').textContent = LEVELS.length;
-      document.getElementById('undo-btn').disabled = state.history.length === 0;
-
-      const lockedCount = state.activeCells.filter(idx => state.lockedMask[idx]).length;
-      const pct = Math.round((lockedCount / Math.max(1, state.activeCells.length)) * 100);
+      document.getElementById('undo-btn').disabled = !state.history.length;
+      const locked = state.activeCells.filter(i => state.lockedMask[i]).length;
+      const pct = Math.round((locked / Math.max(1, state.activeCells.length)) * 100);
       document.getElementById('reveal-bar').style.width = `${pct}%`;
       document.getElementById('reveal-pct').textContent = `${pct}%`;
-
-      const dot = document.getElementById('status-dot');
-      const statusEl = document.getElementById('status-line');
+      const dot = document.getElementById('status-dot'), line = document.getElementById('status-line');
       if (state.selected) {
         const g = GEMS[state.selected.color];
-        dot.style.backgroundColor = g.hex;
-        dot.classList.remove('hidden');
-        if (state.selected.source === 'board') {
-          statusEl.textContent = `${state.selected.indices.length} st ${g.name} vald — tryck på fack eller asken`;
-        } else {
-          statusEl.textContent = `${g.name} från asken — tryck på ett matchande fack`;
-        }
+        dot.style.backgroundColor = g.hex; dot.classList.remove('hidden');
+        line.textContent = state.selected.source === 'board'
+          ? `${state.selected.indices.length} st ${g.name} vald — tryck på fack eller ask`
+          : `${g.name} från asken — tryck på matchande fack`;
       } else {
         dot.classList.add('hidden');
-        statusEl.textContent = 'Tryck på en ädelstensgrupp för att börja';
+        line.textContent = 'Tryck på en ädelstensgrupp för att börja';
       }
     }
 
-    function renderAll() {
-      updateHeaderAndStatus();
-      renderBoard();
-      renderShelf();
+    function checkWin() {
+      if (state.won || !state.activeCells.every(i => state.lockedMask[i])) return;
+      state.won = true;
+      state.elapsedSec += Math.floor((Date.now() - state.startTime) / 1000);
+      if (!userSave.completedIds.includes(state.level.id)) userSave.completedIds.push(state.level.id);
+      persistSave(); try { localStorage.removeItem(BOARD_KEY); } catch (_) {}
+      shimmerT = 0; sfx.win();
+      for (let i = 0; i < 38; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = `${Math.random()*100}vw`;
+        p.style.backgroundColor = ['#c9a25e','#ffe399','#ea5c9c','#0fb2cf','#0fa974'][i%5];
+        p.style.animationDelay = `${Math.random()*0.6}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3100);
+      }
+      setTimeout(() => {
+        document.getElementById('win-artwork-title').textContent = state.level.name;
+        const m = Math.floor(state.elapsedSec / 60), s = state.elapsedSec % 60;
+        document.getElementById('win-stats-text').textContent = `${state.moves} drag • ${m}:${String(s).padStart(2,'0')}`;
+        const box = document.getElementById('win-artwork-preview'); box.innerHTML = '';
+        const n = state.level.size, mini = document.createElement('div');
+        mini.className = 'w-full h-full grid gap-[0.5px]';
+        mini.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+        state.targetGrid.forEach(c => { const d = document.createElement('div'); if (c) d.style.backgroundColor = GEMS[c].hex; mini.appendChild(d); });
+        box.appendChild(mini);
+        document.getElementById('win-modal').classList.remove('hidden');
+      }, 900);
     }
 
-    // ==========================================
-    // 9. EVENTS & INIT
-    // ==========================================
+    function openGallery() {
+      const grid = document.getElementById('gallery-grid'); grid.innerHTML = '';
+      const maxU = Math.min(LEVELS.length - 1, userSave.completedIds.length);
+      document.getElementById('gallery-progress-text').textContent = `${userSave.completedIds.length} av ${LEVELS.length}`;
+      LEVELS.forEach((lvl, idx) => {
+        const done = userSave.completedIds.includes(lvl.id), un = idx <= maxU || done;
+        const b = document.createElement('button');
+        b.className = 'p-2 rounded-2xl border text-center flex flex-col items-center gap-1 ' + (!un ? 'border-[#d5c5ae] bg-[#e6dac7]/60 opacity-60' : 'border-[#c9a25e]/70 bg-[#f7efe2]');
+        const n = lvl.size, th = document.createElement('div');
+        th.className = 'w-14 h-14 p-0.5 rounded-lg bg-[#241911] grid gap-[0.5px]';
+        th.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const px = document.createElement('div'), ch = lvl.rows[r][c];
+          if (ch && ch !== '.' && GEMS[ch]) { px.style.backgroundColor = un ? GEMS[ch].hex : '#6e5c4a'; px.style.opacity = done ? '1' : '0.55'; }
+          th.appendChild(px);
+        }
+        const t = document.createElement('div'); t.className = 'text-[10px] font-extrabold truncate w-full';
+        t.textContent = !un ? `Låst ${lvl.id}` : done ? `✓ ${lvl.name}` : `Nivå ${lvl.id}`;
+        b.appendChild(th); b.appendChild(t);
+        b.addEventListener('click', () => {
+          if (!un) { sfx.invalid(); showToast(`Klara nivå ${maxU + 1} först.`); return; }
+          document.getElementById('gallery-modal').classList.add('hidden'); startLevel(idx);
+        });
+        grid.appendChild(b);
+      });
+      document.getElementById('gallery-modal').classList.remove('hidden');
+    }
+
+    // Buttons
+    document.getElementById('zoom-btn').addEventListener('click', () => {
+      zoom = zoom === 1 ? 1.85 : 1; panX = 0; panY = 0;
+      document.getElementById('zoom-btn').textContent = zoom === 1 ? '1×' : '1.8×';
+    });
     document.getElementById('undo-btn').addEventListener('click', undoMove);
     document.getElementById('hint-btn').addEventListener('click', triggerHint);
     document.getElementById('shuffle-btn').addEventListener('click', triggerShuffle);
-    document.getElementById('sort-shelf-btn').addEventListener('click', sortShelfByColor);
-    document.getElementById('restart-btn').addEventListener('click', () => {
-      startLevel(userSave.currentLevelIdx, true);
-      showToast('Nivån startades om');
-    });
+    document.getElementById('sort-shelf-btn').addEventListener('click', sortShelf);
+    document.getElementById('restart-btn').addEventListener('click', () => { startLevel(userSave.currentLevelIdx, true); showToast('Nivån startades om'); });
     document.getElementById('next-level-btn').addEventListener('click', () => startLevel(userSave.currentLevelIdx + 1, true));
-    document.getElementById('save-png-btn').addEventListener('click', exportArtworkPNG);
-    document.getElementById('view-collection-btn').addEventListener('click', () => {
-      document.getElementById('win-modal').classList.add('hidden');
-      openGalleryModal();
-    });
-    document.getElementById('levels-btn').addEventListener('click', openGalleryModal);
+    document.getElementById('levels-btn').addEventListener('click', openGallery);
     document.getElementById('close-gallery-btn').addEventListener('click', () => document.getElementById('gallery-modal').classList.add('hidden'));
-
-    const settingsModal = document.getElementById('settings-modal');
-    document.getElementById('settings-btn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
-    document.getElementById('close-settings-btn').addEventListener('click', () => settingsModal.classList.add('hidden'));
+    document.getElementById('view-collection-btn').addEventListener('click', () => { document.getElementById('win-modal').classList.add('hidden'); openGallery(); });
+    document.getElementById('save-png-btn').addEventListener('click', () => {
+      const a = document.createElement('a'); a.download = `jewel-mosaic-${state.level.id}.png`; a.href = canvas.toDataURL('image/png'); a.click(); showToast('Sparad som PNG!');
+    });
+    document.getElementById('settings-btn').addEventListener('click', () => document.getElementById('settings-modal').classList.remove('hidden'));
+    document.getElementById('close-settings-btn').addEventListener('click', () => document.getElementById('settings-modal').classList.add('hidden'));
     document.getElementById('toggle-sound').addEventListener('change', e => { sfx.muted = !e.target.checked; userSave.muted = sfx.muted; persistSave(); });
     document.getElementById('toggle-haptics').addEventListener('change', e => { sfx.haptics = e.target.checked; userSave.haptics = sfx.haptics; persistSave(); });
-    document.getElementById('toggle-symbols').addEventListener('change', e => { userSave.symbols = e.target.checked; persistSave(); renderBoard(); });
+    document.getElementById('toggle-symbols').addEventListener('change', e => { userSave.symbols = e.target.checked; persistSave(); });
 
-    const helpModal = document.getElementById('help-modal');
-    document.getElementById('help-btn').addEventListener('click', () => helpModal.classList.remove('hidden'));
-    document.getElementById('close-help-btn').addEventListener('click', () => helpModal.classList.add('hidden'));
-    document.getElementById('got-it-btn').addEventListener('click', () => helpModal.classList.add('hidden'));
-
-    let toastTimeout = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.add('opacity-0'), 2300);
+    let tTimer = null;
+    function showToast(m) {
+      const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('opacity-0');
+      clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.add('opacity-0'), 2100);
     }
 
+    window.addEventListener('resize', resizeCanvas);
     window.addEventListener('load', () => {
-      loadSave();
-      startLevel(userSave.currentLevelIdx);
+      loadSave(); resizeCanvas(); startLevel(userSave.currentLevelIdx); requestAnimationFrame(renderLoop);
     });
   </script>
 </body>
